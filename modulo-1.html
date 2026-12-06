@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Módulo 1 · Teoria Musical em 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="nav.brand"></span></a>
+      <nav class="toc" aria-label="Seções">
+        <a href="#musica" data-i18n="nav.musica"></a>
+        <a href="#notas" data-i18n="nav.notas"></a>
+        <a href="#fisica" data-i18n="nav.fisica"></a>
+        <a href="#harmonicos" data-i18n="nav.harmonicos"></a>
+        <a href="#timbre" data-i18n="nav.timbre"></a>
+        <a href="#alteracoes" data-i18n="nav.alteracoes"></a>
+        <a href="#tons" data-i18n="nav.tons"></a>
+        <a href="#instrumentos" data-i18n="nav.instrumentos"></a>
+        <a href="#exercicios" data-i18n="nav.exercicios"></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <div class="progress"><span></span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker" data-i18n="hero.kicker"></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <ol class="topic-list" id="topic-list"></ol>
+      </section>
+
+      <!-- 01 · Música -->
+      <section class="lesson" id="musica">
+        <div class="prose">
+          <p class="num" data-i18n="musica.num"></p>
+          <h2 data-i18n="musica.title"></h2>
+          <div data-i18n="musica.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="sequencer">
+          <div class="stage" data-stage></div>
+          <p class="stage-status" data-status></p>
+          <div class="controls">
+            <button class="btn primary" data-act="music" data-i18n="musica.seq.music"></button>
+            <button class="btn" data-act="noise" data-i18n="musica.seq.noise"></button>
+            <span class="spacer"></span>
+            <button class="btn ghost" data-act="clear" data-i18n="musica.seq.clear"></button>
+            <button class="btn ghost" data-act="reset" data-i18n="musica.seq.reset"></button>
+          </div>
+          <figcaption data-i18n="musica.seq.caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="lesson" id="camadas">
+        <div class="prose">
+          <h3 data-i18n="musica.layersTitle"></h3>
+          <div data-i18n="musica.layersBody"></div>
+        </div>
+        <figure class="stage-card" data-scene="ship">
+          <div class="stage" data-stage></div>
+          <div class="beat-dots" data-beats><i></i><i></i><i></i><i></i></div>
+          <div class="controls">
+            <button class="btn primary" data-act="play" data-i18n="common.play"></button>
+            <span class="spacer"></span>
+            <button class="toggle t-melody" data-layer="melody" aria-pressed="true" data-i18n="musica.ship.melody"></button>
+            <button class="toggle t-harmony" data-layer="harmony" aria-pressed="true" data-i18n="musica.ship.harmony"></button>
+            <button class="toggle t-rhythm" data-layer="rhythm" aria-pressed="true" data-i18n="musica.ship.rhythm"></button>
+          </div>
+          <figcaption data-i18n="musica.ship.caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="lesson" id="analogia">
+        <div class="prose">
+          <h3 data-i18n="musica.math.title"></h3>
+          <div data-i18n="musica.math.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="graph">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="play" data-i18n="common.play"></button>
+            <span class="spacer"></span>
+            <button class="toggle t-melody" data-layer="melody" aria-pressed="true" data-i18n="musica.ship.melody"></button>
+            <button class="toggle t-harmony" data-layer="harmony" aria-pressed="true" data-i18n="musica.ship.harmony"></button>
+            <button class="toggle t-rhythm" data-layer="rhythm" aria-pressed="true" data-i18n="musica.ship.rhythm"></button>
+          </div>
+          <figcaption data-i18n="musica.math.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 · Notas -->
+      <section class="lesson" id="notas">
+        <div class="prose">
+          <p class="num" data-i18n="notas.num"></p>
+          <h2 data-i18n="notas.title"></h2>
+          <div data-i18n="notas.body"></div>
+          <div class="note-table" id="note-table"></div>
+          <div data-i18n="notas.after"></div>
+        </div>
+        <figure class="stage-card" data-scene="string">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="note-buttons" data-notes></div>
+            <span class="spacer"></span>
+            <div class="seg" data-octaves>
+              <button data-oct="3" data-i18n="notas.octave.low"></button>
+              <button data-oct="4" aria-pressed="true" data-i18n="notas.octave.mid"></button>
+              <button data-oct="5" data-i18n="notas.octave.high"></button>
+            </div>
+          </div>
+          <figcaption data-i18n="notas.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 03 · Física do som -->
+      <section class="lesson" id="fisica">
+        <div class="prose">
+          <p class="num" data-i18n="fisica.num"></p>
+          <h2 data-i18n="fisica.title"></h2>
+          <div data-i18n="fisica.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="physics">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls sliders">
+            <label class="slider"><span data-i18n="fisica.freq"></span><input type="range" min="0" max="1000" value="600" data-freq /><output data-freq-out></output></label>
+            <label class="slider"><span data-i18n="fisica.amp"></span><input type="range" min="0" max="100" value="60" data-amp /><output data-amp-out></output></label>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-act="play" data-i18n="common.play"></button>
+            <span class="spacer"></span>
+            <button class="btn" data-act="down" data-i18n="fisica.octDown"></button>
+            <button class="btn" data-act="up" data-i18n="fisica.octUp"></button>
+          </div>
+          <figcaption data-i18n="fisica.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 · Série harmônica -->
+      <section class="lesson" id="harmonicos">
+        <div class="prose">
+          <p class="num" data-i18n="harmonicos.num"></p>
+          <h2 data-i18n="harmonicos.title"></h2>
+          <div data-i18n="harmonicos.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="harmonics">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="hidden" data-i18n="harmonicos.hidden"></button>
+            <button class="btn" data-act="arp" data-i18n="harmonicos.arp"></button>
+            <button class="btn" data-act="all" data-i18n="harmonicos.all"></button>
+            <span class="spacer"></span>
+            <span class="label" data-i18n="harmonicos.fundamental"></span>
+            <div class="seg" data-fund></div>
+          </div>
+          <figcaption data-i18n="harmonicos.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 05 · Timbre -->
+      <section class="lesson" id="timbre">
+        <div class="prose">
+          <p class="num" data-i18n="timbre.num"></p>
+          <h2 data-i18n="timbre.title"></h2>
+          <div data-i18n="timbre.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="timbre">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="seg wrap" data-timbres></div>
+            <span class="spacer"></span>
+            <button class="btn primary" data-act="listen" data-i18n="common.listen"></button>
+          </div>
+          <figcaption data-i18n="timbre.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 · Sustenido e bemol -->
+      <section class="lesson" id="alteracoes">
+        <div class="prose">
+          <p class="num" data-i18n="alteracoes.num"></p>
+          <h2 data-i18n="alteracoes.title"></h2>
+          <div data-i18n="alteracoes.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="chromatic">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout big" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="sharp" data-i18n="alteracoes.sharp"></button>
+            <button class="btn primary alt" data-act="flat" data-i18n="alteracoes.flat"></button>
+            <span class="spacer"></span>
+            <button class="btn ghost" data-act="reset" data-i18n="alteracoes.reset"></button>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 05 · Tons e semitons -->
+      <section class="lesson" id="tons">
+        <div class="prose">
+          <p class="num" data-i18n="tons.num"></p>
+          <h2 data-i18n="tons.title"></h2>
+          <div data-i18n="tons.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="intervals">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout big" data-readout></p>
+          <div class="controls">
+            <span class="label" data-i18n="tons.examples"></span>
+            <div class="seg wrap" data-examples></div>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 06 · Instrumentos -->
+      <section class="lesson wide" id="instrumentos">
+        <div class="prose">
+          <p class="num" data-i18n="instrumentos.num"></p>
+          <h2 data-i18n="instrumentos.title"></h2>
+          <div data-i18n="instrumentos.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="instruments">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="chips" data-chips></div>
+            <span class="spacer"></span>
+            <label class="check"><input type="checkbox" data-showall /> <span data-i18n="instrumentos.showAll"></span></label>
+          </div>
+        </figure>
+      </section>
+
+      <!-- 07 · Exercícios -->
+      <section class="quiz-section" id="exercicios">
+        <p class="num" data-i18n="exercicios.num"></p>
+        <h2 data-i18n="exercicios.title"></h2>
+        <p class="lead" data-i18n="exercicios.intro"></p>
+        <div class="quiz" id="quiz"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer.text"></p>
+      <p class="next"><a href="./historia.html" data-i18n="footer.side"></a></p>
+      <p class="next" data-i18n="footer.next"></p>
+      <a href="./index.html" data-i18n="footer.home"></a>
+    </footer>
+
+    <script type="module" src="./src/modulo1/main.js"></script>
+  </body>
+</html>

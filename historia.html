@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Side-quest · De Pitágoras ao piano</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="side-quest">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="nav.brand"></span></a>
+      <nav class="toc" aria-label="Seções">
+        <a href="#linha" data-i18n="nav.linha"></a>
+        <a href="#pitagoras" data-i18n="nav.pitagoras"></a>
+        <a href="#quintas" data-i18n="nav.quintas"></a>
+        <a href="#guido" data-i18n="nav.guido"></a>
+        <a href="#afinacao" data-i18n="nav.afinacao"></a>
+        <a href="#epilogo" data-i18n="nav.epilogo"></a>
+        <a href="#exercicios" data-i18n="nav.exercicios"></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <div class="progress"><span></span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker"><span class="quest-badge">★</span> <span data-i18n="hero.kicker"></span></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <p class="meta-pill" data-i18n="hero.badge"></p>
+        <ol class="topic-list" id="topic-list"></ol>
+      </section>
+
+      <section class="lesson wide" id="linha">
+        <div class="prose">
+          <p class="num" data-i18n="linha.num"></p>
+          <h2 data-i18n="linha.title"></h2>
+          <div data-i18n="linha.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="timeline">
+          <div class="stage" data-stage></div>
+          <div class="event-card" data-event></div>
+          <div class="controls">
+            <button class="btn" data-act="prev" data-i18n="linha.prev"></button>
+            <span class="spacer"></span>
+            <button class="btn primary" data-act="next" data-i18n="linha.next"></button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="lesson" id="pitagoras">
+        <div class="prose">
+          <p class="num" data-i18n="pitagoras.num"></p>
+          <h2 data-i18n="pitagoras.title"></h2>
+          <div data-i18n="pitagoras.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="monochord">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="seg wrap" data-ratios></div>
+          </div>
+          <div class="controls">
+            <button class="btn primary" data-act="together" data-i18n="pitagoras.together"></button>
+            <button class="btn" data-act="apart" data-i18n="pitagoras.apart"></button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="lesson" id="quintas">
+        <div class="prose">
+          <p class="num" data-i18n="quintas.num"></p>
+          <h2 data-i18n="quintas.title"></h2>
+          <div data-i18n="quintas.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="fifths">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="step" data-i18n="quintas.step"></button>
+            <button class="btn primary alt" data-act="all" data-i18n="quintas.all"></button>
+            <span class="spacer"></span>
+            <button class="btn ghost" data-act="reset" data-i18n="quintas.reset"></button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="lesson" id="guido">
+        <div class="prose">
+          <p class="num" data-i18n="guido.num"></p>
+          <h2 data-i18n="guido.title"></h2>
+          <div data-i18n="guido.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="guido">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout big" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="sing" data-i18n="guido.sing"></button>
+            <span class="spacer"></span>
+            <button class="btn" data-act="utdo" aria-pressed="false" data-i18n="guido.utdo"></button>
+          </div>
+        </figure>
+      </section>
+
+      <section class="lesson" id="afinacao">
+        <div class="prose">
+          <p class="num" data-i18n="afinacao.num"></p>
+          <h2 data-i18n="afinacao.title"></h2>
+          <div data-i18n="afinacao.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="tuning">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="seg wrap" data-systems></div>
+            <span class="spacer"></span>
+            <label class="check"><input type="checkbox" data-magnify /> <span data-i18n="afinacao.magnify"></span></label>
+          </div>
+          <div class="controls">
+            <div class="seg wrap" data-chords></div>
+          </div>
+        </figure>
+      </section>
+
+      <section class="quiz-section prose-only" id="epilogo">
+        <p class="num" data-i18n="epilogo.num"></p>
+        <h2 data-i18n="epilogo.title"></h2>
+        <div class="prose" data-i18n="epilogo.body"></div>
+      </section>
+
+      <section class="quiz-section" id="exercicios">
+        <p class="num" data-i18n="exercicios.num"></p>
+        <h2 data-i18n="exercicios.title"></h2>
+        <p class="lead" data-i18n="exercicios.intro"></p>
+        <div class="quiz" id="quiz"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer.text"></p>
+      <p class="next"><a href="./modulo-1.html" data-i18n="footer.back"></a></p>
+      <a href="./index.html" data-i18n="footer.home"></a>
+    </footer>
+
+    <script type="module" src="./src/historia/main.js"></script>
+  </body>
+</html>

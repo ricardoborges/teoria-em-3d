@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teoria Musical em 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="brand"></span></a>
+      <span class="spacer" style="flex: 1"></span>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+    <main>
+      <section class="home-hero">
+        <div class="stage" id="helix"></div>
+        <div class="copy">
+          <p class="kicker" data-i18n="kicker"></p>
+          <h1 data-i18n="title"></h1>
+          <p class="lead" data-i18n="lead"></p>
+          <p><a class="btn primary" href="./modulo-1.html" data-i18n="cta"></a></p>
+        </div>
+      </section>
+      <h2 data-i18n="modulesTitle"></h2>
+      <div class="modules" id="modules"></div>
+    </main>
+    <footer class="footer"><p data-i18n="footer"></p></footer>
+    <script type="module" src="./src/home/main.js"></script>
+  </body>
+</html>

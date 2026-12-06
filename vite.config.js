@@ -1,0 +1,16 @@
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+  base: './',
+  build: {
+    chunkSizeWarningLimit: 800,
+    rollupOptions: {
+      input: {
+        main: resolve(import.meta.dirname, 'index.html'),
+        modulo1: resolve(import.meta.dirname, 'modulo-1.html'),
+        historia: resolve(import.meta.dirname, 'historia.html'),
+      },
+    },
+  },
+});
