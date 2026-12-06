@@ -350,3 +350,26 @@ a.btn { display: inline-block; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ---------- módulo 2 ---------- */
+.stage.pad { touch-action: none; cursor: crosshair; }
+.enh-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 18px; }
+.enh-row button {
+  padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  font: 600 15px var(--serif); color: var(--text);
+  background: #a58bff14; border: 1px solid #a58bff55;
+}
+.enh-row button:hover { background: #a58bff2a; }
+.prose .pattern { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 18px; }
+.prose .pattern b, .prose .pattern i {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+  font: 700 15px var(--mono); font-style: normal; color: #14110c;
+}
+.prose .pattern b { background: var(--amber); }
+.prose .pattern i { background: var(--coral); }
+.q-legend { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; }
+.q-legend li {
+  padding: 8px 12px; border-radius: 10px; font-size: 15px; color: #d8d1c2;
+  border-left: 3px solid var(--q); background: color-mix(in srgb, var(--q) 9%, transparent);
+}
+.q-legend b { display: block; font: 600 16px var(--serif); color: var(--q); margin-bottom: 2px; }

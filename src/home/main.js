@@ -79,7 +79,7 @@ bindLangSwitch();
 // cartões dos módulos
 const wrap = document.getElementById('modules');
 MODULES[lang].forEach(([title, desc], i) => {
-  const ready = i === 0;
+  const ready = i <= 1;
   const a = document.createElement('a');
   a.className = `module-card ${ready ? 'ready' : 'soon'}`;
   if (ready) a.href = `./modulo-${i + 1}.html`;

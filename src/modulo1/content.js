@@ -264,7 +264,7 @@ export default {
     footer: {
       text: 'Roteiro de estudo baseado nos tópicos do Módulo 1 da apostila <em>Descomplicando a Música</em>. Textos, cenas e exercícios desta página são originais.',
       side: '★ Side-quest opcional: De Pitágoras ao piano →',
-      next: 'Próximo: Módulo 2 — Aprendendo a se localizar (em breve)',
+      next: 'Próximo: Módulo 2 — Aprendendo a se localizar →',
       home: '← Todos os módulos',
     },
   },
@@ -529,7 +529,7 @@ export default {
     footer: {
       text: 'Study path based on the topics of Module 1 of the Brazilian course book <em>Descomplicando a Música</em>. Texts, scenes and exercises on this page are original.',
       side: '★ Optional side quest: From Pythagoras to the piano →',
-      next: 'Next: Module 2 — Finding your way around (coming soon)',
+      next: 'Next: Module 2 — Finding your way around →',
       home: '← All modules',
     },
   },

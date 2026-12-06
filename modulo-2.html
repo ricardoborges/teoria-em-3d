@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Módulo 2 · Teoria Musical em 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="nav.brand"></span></a>
+      <nav class="toc" aria-label="Seções">
+        <a href="#conceitos" data-i18n="nav.conceitos"></a>
+        <a href="#escalas" data-i18n="nav.escalas"></a>
+        <a href="#desenhos" data-i18n="nav.desenhos"></a>
+        <a href="#graus" data-i18n="nav.graus"></a>
+        <a href="#qualidades" data-i18n="nav.qualidades"></a>
+        <a href="#oitavas" data-i18n="nav.oitavas"></a>
+        <a href="#exercicios" data-i18n="nav.exercicios"></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <div class="progress"><span></span></div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="kicker" data-i18n="hero.kicker"></p>
+        <h1 data-i18n="hero.title"></h1>
+        <p class="lead" data-i18n="hero.lead"></p>
+        <ol class="topic-list" id="topic-list"></ol>
+      </section>
+
+      <!-- 01 · Conceitos -->
+      <section class="lesson" id="conceitos">
+        <div class="prose">
+          <p class="num" data-i18n="conceitos.num"></p>
+          <h2 data-i18n="conceitos.title"></h2>
+          <div data-i18n="conceitos.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="pitchvol">
+          <div class="stage pad" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="play" data-i18n="common.play"></button>
+            <button class="btn" data-act="onlyvol" data-i18n="conceitos.onlyvol"></button>
+            <button class="btn" data-act="onlypitch" data-i18n="conceitos.onlypitch"></button>
+          </div>
+          <figcaption data-i18n="conceitos.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 · Escalas -->
+      <section class="lesson" id="escalas">
+        <div class="prose">
+          <p class="num" data-i18n="escalas.num"></p>
+          <h2 data-i18n="escalas.title"></h2>
+          <div data-i18n="escalas.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="scales">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="seg">
+              <button data-mode="major" aria-pressed="true" data-i18n="escalas.modeMajor"></button>
+              <button data-mode="minor" aria-pressed="false" data-i18n="escalas.modeMinor"></button>
+            </div>
+            <label class="check"><input type="checkbox" data-compare /> <span data-i18n="escalas.compare"></span></label>
+            <span class="spacer"></span>
+            <button class="btn primary" data-act="play" data-i18n="escalas.play"></button>
+          </div>
+          <div class="controls">
+            <div class="chips" data-roots></div>
+          </div>
+          <figcaption data-i18n="escalas.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 03 · Desenhos -->
+      <section class="lesson" id="desenhos">
+        <div class="prose">
+          <p class="num" data-i18n="desenhos.num"></p>
+          <h2 data-i18n="desenhos.title"></h2>
+          <div data-i18n="desenhos.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="shapes">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <span class="label" data-i18n="desenhos.show"></span>
+            <div class="seg">
+              <button data-labels="deg" aria-pressed="true" data-i18n="desenhos.labelsDeg"></button>
+              <button data-labels="note" aria-pressed="false" data-i18n="desenhos.labelsNote"></button>
+            </div>
+            <span class="spacer"></span>
+            <button class="btn primary" data-act="play" data-i18n="desenhos.play"></button>
+          </div>
+          <div class="controls">
+            <div class="chips" data-roots></div>
+          </div>
+          <figcaption data-i18n="desenhos.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 04 · Graus -->
+      <section class="lesson" id="graus">
+        <div class="prose">
+          <p class="num" data-i18n="graus.num"></p>
+          <h2 data-i18n="graus.title"></h2>
+          <div data-i18n="graus.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="degrees">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn primary" data-act="climb" data-i18n="graus.climb"></button>
+            <label class="check"><input type="checkbox" data-compound /> <span data-i18n="graus.compoundLbl"></span></label>
+          </div>
+          <div class="controls">
+            <div class="chips" data-roots></div>
+          </div>
+          <figcaption data-i18n="graus.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 05 · Justa, maior, menor, aumentada, diminuta -->
+      <section class="lesson" id="qualidades">
+        <div class="prose">
+          <p class="num" data-i18n="qualidades.num"></p>
+          <h2 data-i18n="qualidades.title"></h2>
+          <div data-i18n="qualidades.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="qualities">
+          <div class="stage tall" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <div class="seg wrap">
+              <button data-filter="all" aria-pressed="true" data-i18n="qualidades.f.all"></button>
+              <button data-filter="J" aria-pressed="false" data-i18n="qualidades.f.J"></button>
+              <button data-filter="M" aria-pressed="false" data-i18n="qualidades.f.M"></button>
+              <button data-filter="m" aria-pressed="false" data-i18n="qualidades.f.m"></button>
+              <button data-filter="Ad" aria-pressed="false" data-i18n="qualidades.f.Ad"></button>
+            </div>
+          </div>
+          <div class="controls">
+            <div class="chips" data-roots></div>
+          </div>
+          <figcaption data-i18n="qualidades.caption"></figcaption>
+        </figure>
+      </section>
+
+      <!-- 06 · Oitavas -->
+      <section class="lesson wide" id="oitavas">
+        <div class="prose">
+          <p class="num" data-i18n="oitavas.num"></p>
+          <h2 data-i18n="oitavas.title"></h2>
+          <div data-i18n="oitavas.body"></div>
+        </div>
+        <figure class="stage-card" data-scene="octaves">
+          <div class="stage" data-stage></div>
+          <p class="stage-readout" data-readout></p>
+          <div class="controls">
+            <button class="btn" data-act="down" data-i18n="oitavas.down"></button>
+            <button class="btn" data-act="up" data-i18n="oitavas.up"></button>
+            <button class="btn primary" data-act="all" data-i18n="oitavas.all"></button>
+          </div>
+          <div class="controls">
+            <div class="chips" data-chips></div>
+          </div>
+          <figcaption data-i18n="oitavas.caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="quiz-section" id="exercicios">
+        <p class="num" data-i18n="exercicios.num"></p>
+        <h2 data-i18n="exercicios.title"></h2>
+        <p class="lead" data-i18n="exercicios.intro"></p>
+        <div class="quiz" id="quiz"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p data-i18n="footer.text"></p>
+      <p class="next"><a href="./modulo-1.html" data-i18n="footer.prev"></a></p>
+      <p class="next" data-i18n="footer.next"></p>
+      <a href="./index.html" data-i18n="footer.home"></a>
+    </footer>
+
+    <script type="module" src="./src/modulo2/main.js"></script>
+  </body>
+</html>

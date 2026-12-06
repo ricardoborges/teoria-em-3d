@@ -9,6 +9,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         modulo1: resolve(import.meta.dirname, 'modulo-1.html'),
+        modulo2: resolve(import.meta.dirname, 'modulo-2.html'),
         historia: resolve(import.meta.dirname, 'historia.html'),
       },
     },
