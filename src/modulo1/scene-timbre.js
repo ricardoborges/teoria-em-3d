@@ -42,7 +42,7 @@ export default function init(card) {
   ribbonGeo.setAttribute('position', new THREE.BufferAttribute(rPos, 3));
   const ribbon = new THREE.Mesh(
     ribbonGeo,
-    new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 0.55, side: THREE.DoubleSide, roughness: 0.4 }),
+    new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 0.55, side: THREE.DoubleSide, roughness: 0.4 }),
   );
   scene.add(ribbon);
 
@@ -53,14 +53,14 @@ export default function init(card) {
   fillGeo.setAttribute('position', new THREE.BufferAttribute(fPos, 3));
   const fill = new THREE.Mesh(
     fillGeo,
-    new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.1, side: THREE.DoubleSide, depthWrite: false }),
   );
   scene.add(fill);
 
   // eixo
   const axis = new THREE.Mesh(
     new THREE.BoxGeometry(XW * 2 + 0.4, 0.015, 0.015),
-    new THREE.MeshBasicMaterial({ color: 0x4a5368 }),
+    new THREE.MeshBasicMaterial({ color: 0x7a6448 }),
   );
   axis.position.y = WAVE_Y;
   scene.add(axis);
@@ -74,7 +74,7 @@ export default function init(card) {
   }
   const ghost = new THREE.Line(
     new THREE.BufferGeometry().setFromPoints(ghostPts),
-    new THREE.LineDashedMaterial({ color: 0x5ad1c4, dashSize: 0.08, gapSize: 0.08, transparent: true, opacity: 0.45 }),
+    new THREE.LineDashedMaterial({ color: 0x2f8a7c, dashSize: 0.08, gapSize: 0.08, transparent: true, opacity: 0.45 }),
   );
   ghost.computeLineDistances();
   scene.add(ghost);
@@ -84,19 +84,19 @@ export default function init(card) {
   for (let k = 0; k < PERIODS; k++) {
     const band = new THREE.Mesh(
       new THREE.PlaneGeometry(periodW - 0.04, WAVE_A * 2 + 0.7),
-      new THREE.MeshBasicMaterial({ color: k % 2 ? 0x5ad1c4 : 0xa58bff, transparent: true, opacity: 0.045, depthWrite: false }),
+      new THREE.MeshBasicMaterial({ color: k % 2 ? 0x2f8a7c : 0x6a58b0, transparent: true, opacity: 0.045, depthWrite: false }),
     );
     band.position.set(-XW + periodW * (k + 0.5), WAVE_Y, -0.3);
     scene.add(band);
   }
-  const perLabel = makeSprite(`↔ ${t('timbre.period')}`, 0.32, { color: '#9aa1b2', weight: 500 });
+  const perLabel = makeSprite(`↔ ${t('timbre.period')}`, 0.32, { color: '#6b5539', weight: 500 });
   perLabel.position.set(-XW + periodW * 0.5, WAVE_Y + WAVE_A + 0.55, -0.3);
   scene.add(perLabel);
 
   // caneta que percorre a onda
-  const pen = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+  const pen = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), new THREE.MeshBasicMaterial({ color: 0x3b2a1a }));
   scene.add(pen);
-  const penLight = new THREE.PointLight(0xf2b84b, 6, 3);
+  const penLight = new THREE.PointLight(0xc8861f, 6, 3);
   pen.add(penLight);
 
   // ---------- barras dos harmônicos ----------
@@ -107,7 +107,7 @@ export default function init(card) {
   scene.add(barsGroup);
   const plate = new THREE.Mesh(
     new THREE.BoxGeometry(NH * 0.72 + 0.4, 0.08, 1.0),
-    new THREE.MeshStandardMaterial({ color: 0x1a2030, roughness: 0.8 }),
+    new THREE.MeshStandardMaterial({ color: 0xd3c29b, roughness: 0.8 }),
   );
   plate.position.set(0, BAR_Y - 0.05, BAR_Z);
   scene.add(plate);
@@ -122,7 +122,7 @@ export default function init(card) {
     handle.userData.n = n;
     scene.add(m, handle);
     bars.push({ mesh: m, handle });
-    const lab = makeSprite(`${n + 1}×`, 0.3, { color: '#9aa1b2', weight: 500 });
+    const lab = makeSprite(`${n + 1}×`, 0.3, { color: '#6b5539', weight: 500 });
     lab.position.set(m.position.x, BAR_Y - 0.32, BAR_Z + 0.55);
     scene.add(lab);
   }

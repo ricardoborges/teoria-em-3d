@@ -3,10 +3,10 @@
  * (navio e analogia matemática): 4 compassos, 32 colcheias.
  */
 export const CHORDS = [
-  { name: 'C', notes: [48, 60, 64, 67], pcs: [0, 4, 7], color: '#f2b84b' },
-  { name: 'Am', notes: [45, 57, 60, 64], pcs: [9, 0, 4], color: '#a58bff' },
-  { name: 'F', notes: [41, 57, 60, 65], pcs: [5, 9, 0], color: '#5ad1c4' },
-  { name: 'G', notes: [43, 55, 59, 62], pcs: [7, 11, 2], color: '#ff7a6b' },
+  { name: 'C', notes: [48, 60, 64, 67], pcs: [0, 4, 7], color: '#c8861f' },
+  { name: 'Am', notes: [45, 57, 60, 64], pcs: [9, 0, 4], color: '#6a58b0' },
+  { name: 'F', notes: [41, 57, 60, 65], pcs: [5, 9, 0], color: '#2f8a7c' },
+  { name: 'G', notes: [43, 55, 59, 62], pcs: [7, 11, 2], color: '#c0492f' },
 ];
 const _ = null;
 export const MELODY = [

@@ -126,7 +126,7 @@ for (let i = 0; i <= 36; i++) {
   helix.add(m);
   nodes.push(m);
   if (i >= 12 && i < 24 && nat) {
-    const s = makeSprite(name(i % 12), 0.34, { color: '#ece6d9', weight: 600 });
+    const s = makeSprite(name(i % 12), 0.34, { color: '#2e2014', weight: 600 });
     s.position.copy(p).multiplyScalar(1.28).setY(p.y);
     helix.add(s);
   }
@@ -135,7 +135,7 @@ const curve = new THREE.CatmullRomCurve3(pts);
 helix.add(
   new THREE.Mesh(
     new THREE.TubeGeometry(curve, 400, 0.025, 8),
-    new THREE.MeshStandardMaterial({ color: 0x5a6378, roughness: 0.5 }),
+    new THREE.MeshStandardMaterial({ color: 0x8a7352, roughness: 0.5 }),
   ),
 );
 

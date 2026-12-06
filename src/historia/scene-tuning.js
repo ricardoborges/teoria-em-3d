@@ -41,11 +41,11 @@ export default function init(card) {
   const disk = new THREE.Group();
   disk.rotation.x = -0.2;
   scene.add(disk);
-  disk.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.02, 8, 200), new THREE.MeshStandardMaterial({ color: 0x3a4357 })));
+  disk.add(new THREE.Mesh(new THREE.TorusGeometry(R, 0.02, 8, 200), new THREE.MeshStandardMaterial({ color: 0x8f7a58 })));
 
   // traços do temperamento igual
   for (let i = 0; i < 12; i++) {
-    const tick = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.6, 0.025), new THREE.MeshBasicMaterial({ color: 0x5a6378 }));
+    const tick = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.6, 0.025), new THREE.MeshBasicMaterial({ color: 0x8a7352 }));
     tick.position.copy(polar(i * 100, R));
     tick.rotation.z = angleOf(i * 100) - Math.PI / 2;
     disk.add(tick);
@@ -63,16 +63,16 @@ export default function init(card) {
     });
     const m = new THREE.Mesh(new THREE.SphereGeometry(natural ? 0.24 : 0.2, 24, 16), mat);
     disk.add(m);
-    const lab = makeSprite(names[pc], 0.32, { color: '#ece6d9', weight: 600 });
+    const lab = makeSprite(names[pc], 0.32, { color: '#2e2014', weight: 600 });
     disk.add(lab);
-    const dev = makeSprite(' ', 0.22, { color: '#9aa1b2', weight: 500 });
+    const dev = makeSprite(' ', 0.22, { color: '#6b5539', weight: 500 });
     disk.add(dev);
     markers.push({ m, mat, lab, dev, cents: pc * 100, glow: 0 });
   }
 
   // linhas do acorde (cilindros finos reaproveitados)
   const segs = [0, 1, 2].map(() => {
-    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 8), new THREE.MeshBasicMaterial({ color: 0x5ad1c4, toneMapped: false }));
+    const s = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 8), new THREE.MeshBasicMaterial({ color: 0x2f8a7c, toneMapped: false }));
     s.visible = false;
     disk.add(s);
     return s;
@@ -85,7 +85,7 @@ export default function init(card) {
     s.quaternion.setFromUnitVectors(up, d.normalize());
   }
 
-  const wolfLabel = makeSprite(`🐺 ${t('afinacao.wolfLabel')}`, 0.3, { color: '#1a0805', bg: '#ff7a6b', weight: 700, padding: 0.4 });
+  const wolfLabel = makeSprite(`🐺 ${t('afinacao.wolfLabel')}`, 0.3, { color: '#fbf4e2', bg: '#c0492f', weight: 700, padding: 0.4 });
   wolfLabel.material.opacity = 0;
   disk.add(wolfLabel);
 
@@ -93,7 +93,7 @@ export default function init(card) {
   let system = 'pyth';
   let chord = 'cmaj';
   let magnify = 1;
-  let chordColor = new THREE.Color(0x5ad1c4);
+  let chordColor = new THREE.Color(0x2f8a7c);
 
   const sysWrap = card.querySelector('[data-systems]');
   const sysBtns = {};
@@ -152,7 +152,7 @@ export default function init(card) {
       txt += `${t('afinacao.third')} ${fmtAbs(th)}¢ (${fmt(th - PURE_THIRD)}¢ ${t('afinacao.pure')}) · ${t('afinacao.fifth')} ${fmtAbs(fi)}¢ (${fmt(fi - PURE_FIFTH)}¢)`;
     }
     readout.textContent = txt;
-    chordColor = new THREE.Color(worst < 4 ? 0x5ad1c4 : worst < 16 ? 0xf2b84b : 0xff7a6b);
+    chordColor = new THREE.Color(worst < 4 ? 0x2f8a7c : worst < 16 ? 0xc8861f : 0xc0492f);
     segs.forEach((s) => s.material.color.copy(chordColor));
   }
 
@@ -171,7 +171,7 @@ export default function init(card) {
   }
 
   // ---------- animação ----------
-  const amber = new THREE.Color(0xf2b84b);
+  const amber = new THREE.Color(0xc8861f);
   stage.onUpdate((dt, tt) => {
     const c = SYSTEMS[system];
     markers.forEach((mk, pc) => {

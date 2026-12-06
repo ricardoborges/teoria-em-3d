@@ -13,7 +13,7 @@ export default function init(card) {
     maxPolar: 1.45,
   });
   const { scene } = stage;
-  scene.fog = new THREE.Fog(0x11151e, 16, 42);
+  scene.fog = new THREE.Fog(0xe6d8b8, 16, 42);
 
   // ---------- mar ----------
   const seaGeo = new THREE.PlaneGeometry(70, 70, 100, 100);
@@ -85,7 +85,7 @@ export default function init(card) {
   sail.position.set(0.16, 0.95, 0);
   ship.add(sail);
 
-  const chordLabel = makeSprite('C', 0.7, { color: '#1a1205', bg: '#f2b84b', weight: 700, padding: 0.5 });
+  const chordLabel = makeSprite('C', 0.7, { color: '#fbf4e2', bg: '#c8861f', weight: 700, padding: 0.5 });
   chordLabel.position.set(0.1, 4.45, 0);
   chordLabel.material.opacity = 0;
   ship.add(chordLabel);
@@ -94,7 +94,7 @@ export default function init(card) {
   const people = [];
   const personGeo = new THREE.CapsuleGeometry(0.11, 0.22, 4, 10);
   const headGeo = new THREE.SphereGeometry(0.1, 14, 10);
-  const melodyColor = new THREE.Color('#ff9f6b');
+  const melodyColor = new THREE.Color('#cf6a32');
   for (let i = 0; i < 5; i++) {
     const mat = new THREE.MeshStandardMaterial({ color: 0xffc9a8, roughness: 0.5, emissive: new THREE.Color(0) });
     const p = new THREE.Group();
@@ -131,7 +131,7 @@ export default function init(card) {
     seg.position.y = 0.9 + i * 0.7;
     island.add(seg);
   }
-  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: new THREE.Color('#f2d14b'), emissiveIntensity: 0.2 });
+  const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff3c4, emissive: new THREE.Color('#c9a227'), emissiveIntensity: 0.2 });
   const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.3, 20, 14), lampMat);
   lamp.position.y = 3.65;
   island.add(lamp);
@@ -142,12 +142,12 @@ export default function init(card) {
   beamGeo.translate(0, -4.5, 0);
   beamGeo.rotateZ(Math.PI / 2);
   const beamMat = new THREE.MeshBasicMaterial({
-    color: 0xf2d14b, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    color: 0xc9a227, transparent: true, opacity: 0, blending: THREE.NormalBlending, depthWrite: false, side: THREE.DoubleSide,
   });
   const beam = new THREE.Mesh(beamGeo, beamMat);
   beam.position.y = 3.65;
   island.add(beam);
-  const lampLight = new THREE.PointLight(0xf2d14b, 0, 14, 1.5);
+  const lampLight = new THREE.PointLight(0xc9a227, 0, 14, 1.5);
   lampLight.position.y = 3.65;
   island.add(lampLight);
 

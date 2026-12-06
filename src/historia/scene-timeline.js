@@ -3,13 +3,13 @@ import { Stage, damp } from '../lib/stage.js';
 import { makeSprite } from '../lib/label.js';
 import { t } from '../lib/i18n.js';
 
-const ERA = (i) => (i <= 2 ? '#f2b84b' : i <= 6 ? '#a58bff' : i <= 9 ? '#5ad1c4' : '#ff7a6b');
+const ERA = (i) => (i <= 2 ? '#c8861f' : i <= 6 ? '#6a58b0' : i <= 9 ? '#2f8a7c' : '#c0492f');
 const SPACING = 3.1;
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), { controls: false, position: [0, 2.6, 7], fov: 42 });
   const { scene, camera } = stage;
-  scene.fog = new THREE.Fog(0x11151e, 9, 26);
+  scene.fog = new THREE.Fog(0xe6d8b8, 9, 26);
   const eventCard = card.querySelector('[data-event]');
   const events = t('linha.events');
 
@@ -18,7 +18,7 @@ export default function init(card) {
   // chão e caminho
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(200, 60),
-    new THREE.MeshStandardMaterial({ color: 0x0f131c, roughness: 1 }),
+    new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 1 }),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(events.length * SPACING * 0.5, -0.05, 0);
@@ -28,7 +28,7 @@ export default function init(card) {
   scene.add(
     new THREE.Mesh(
       new THREE.TubeGeometry(path, 300, 0.05, 8),
-      new THREE.MeshStandardMaterial({ color: 0x5a6378, emissive: 0x2a3040, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0x8a7352, emissive: 0x000000, roughness: 0.5 }),
     ),
   );
 
@@ -41,7 +41,7 @@ export default function init(card) {
     sp[i * 3 + 2] = -14 - Math.random() * 10;
   }
   starGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x8b93a6, size: 0.06, fog: false })));
+  scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0x5a4630, size: 0.06, fog: false })));
 
   // marcos
   const markers = [];
@@ -54,11 +54,11 @@ export default function init(card) {
     const h = 1.3 + (i % 3) * 0.35;
     const base = new THREE.Mesh(
       new THREE.CylinderGeometry(0.45, 0.5, 0.08, 32),
-      new THREE.MeshStandardMaterial({ color: 0x1d2333, roughness: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0xcbb894, roughness: 0.6 }),
     );
     const pillar = new THREE.Mesh(
       new THREE.CylinderGeometry(0.06, 0.08, h, 12),
-      new THREE.MeshStandardMaterial({ color: 0x8b93a6, roughness: 0.4, metalness: 0.4 }),
+      new THREE.MeshStandardMaterial({ color: 0x5a4630, roughness: 0.4, metalness: 0.4 }),
     );
     pillar.position.y = h / 2;
     const topMat = new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.3, roughness: 0.3, flatShading: true });
@@ -72,7 +72,7 @@ export default function init(card) {
     ring.position.y = 0.06;
     const yearS = makeSprite(year, 0.3, { color: ERA(i), weight: 600 });
     yearS.position.y = h + 1.0;
-    const titleS = makeSprite(title, 0.36, { color: '#ece6d9', weight: 600 });
+    const titleS = makeSprite(title, 0.36, { color: '#2e2014', weight: 600 });
     titleS.position.y = h + 1.42;
     g.add(base, pillar, top, ring, yearS, titleS);
     for (const m of [base, pillar, top]) {

@@ -29,11 +29,11 @@ export default function init(card) {
   scene.add(
     new THREE.Mesh(
       new THREE.RingGeometry(R - 0.02, R + 0.02, 128),
-      new THREE.MeshBasicMaterial({ color: 0x323a4d }),
+      new THREE.MeshBasicMaterial({ color: 0xa8936c }),
     ),
   );
   // arco da distância escolhida
-  const arcMat = new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.85, toneMapped: false, side: THREE.DoubleSide });
+  const arcMat = new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.85, toneMapped: false, side: THREE.DoubleSide });
   const arc = new THREE.Mesh(new THREE.BufferGeometry(), arcMat);
   arc.position.z = 0.02;
   scene.add(arc);
@@ -44,13 +44,13 @@ export default function init(card) {
   // centro: a tônica
   const center = new THREE.Mesh(
     new THREE.CylinderGeometry(0.9, 0.9, 0.2, 48),
-    new THREE.MeshStandardMaterial({ color: 0x2a2f3d, roughness: 0.4, emissive: new THREE.Color('#f2b84b'), emissiveIntensity: 0.08 }),
+    new THREE.MeshStandardMaterial({ color: 0xcdb98f, roughness: 0.4, emissive: new THREE.Color('#c8861f'), emissiveIntensity: 0.08 }),
   );
   center.rotation.x = Math.PI / 2;
   scene.add(center);
-  const rootLbl = makeSprite(' ', 0.62, { color: '#f2b84b', weight: 700 });
+  const rootLbl = makeSprite(' ', 0.62, { color: '#c8861f', weight: 700 });
   rootLbl.position.set(0, 0.12, 0.2);
-  const rootSub = makeSprite(t('qualidades.rootLbl'), 0.22, { color: '#9aa1b2', weight: 500 });
+  const rootSub = makeSprite(t('qualidades.rootLbl'), 0.22, { color: '#6b5539', weight: 500 });
   rootSub.position.set(0, -0.4, 0.2);
   scene.add(rootLbl, rootSub);
 
@@ -68,11 +68,11 @@ export default function init(card) {
     tile.userData.s = s;
     scene.add(tile);
     const short = iv.alt ? `${intervalShort(iv.deg, iv.q)} / ${intervalShort(iv.alt.deg, iv.alt.q)}` : intervalShort(iv.deg, iv.q);
-    const lbl = makeSprite(short, 0.3, { color: '#14110c', weight: 700 });
+    const lbl = makeSprite(short, 0.3, { color: '#fbf4e2', weight: 700 });
     lbl.position.copy(pos).setZ(0.25);
-    const noteLbl = makeSprite(' ', 0.3, { color: '#ece6d9', weight: 600 });
+    const noteLbl = makeSprite(' ', 0.3, { color: '#2e2014', weight: 600 });
     noteLbl.position.copy(pos.clone().multiplyScalar(1.27)).setZ(0.1);
-    const semiLbl = makeSprite(String(s), 0.2, { color: '#7d8597', weight: 500, font: '"IBM Plex Mono", monospace' });
+    const semiLbl = makeSprite(String(s), 0.2, { color: '#8a7556', weight: 500, font: '"IBM Plex Mono", monospace' });
     semiLbl.position.copy(pos.clone().multiplyScalar(0.77)).setZ(0.1);
     scene.add(lbl, noteLbl, semiLbl);
     tiles.push({ s, iv, tile, mat, lbl, noteLbl, pos, glow: 0, dim: 1 });

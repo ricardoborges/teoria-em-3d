@@ -14,9 +14,9 @@ const RISE = 0.2; // por semitom
 const NDEG = 15;
 const SEMIS = [0, 2, 4, 5, 7, 9, 11];
 const semisOf = (d) => SEMIS[(d - 1) % 7] + 12 * Math.floor((d - 1) / 7); // d = 1..15
-const C1 = new THREE.Color('#5ad1c4');
-const C2 = new THREE.Color('#f2b84b');
-const CX = new THREE.Color('#ff7a6b');
+const C1 = new THREE.Color('#2f8a7c');
+const C2 = new THREE.Color('#c8861f');
+const CX = new THREE.Color('#c0492f');
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), {
@@ -47,13 +47,13 @@ export default function init(card) {
   scene.add(
     new THREE.Mesh(
       new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 400, 0.022, 8),
-      new THREE.MeshStandardMaterial({ color: 0x4a5368, roughness: 0.5 }),
+      new THREE.MeshStandardMaterial({ color: 0x7a6448, roughness: 0.5 }),
     ),
   );
   // eixo central
   const axis = new THREE.Mesh(
     new THREE.CylinderGeometry(0.02, 0.02, 24 * RISE + 0.6, 8),
-    new THREE.MeshBasicMaterial({ color: 0x323a4d }),
+    new THREE.MeshBasicMaterial({ color: 0xa8936c }),
   );
   axis.position.y = 12 * RISE;
   scene.add(axis);
@@ -70,10 +70,10 @@ export default function init(card) {
     m.userData.d = d;
     scene.add(m);
     const out = p.clone().setY(0).normalize().multiplyScalar(0.18);
-    const degLbl = makeSprite(String(d), 0.34, { color: oct2 ? '#f2b84b' : '#9fe3da', weight: 700, depthTest: false });
+    const degLbl = makeSprite(String(d), 0.34, { color: oct2 ? '#c8861f' : '#23695f', weight: 700, depthTest: false });
     degLbl.renderOrder = 5;
     degLbl.position.copy(p).add(out).add(new THREE.Vector3(0, 0.55, 0));
-    const noteLbl = makeSprite(' ', 0.26, { color: '#cfc8b8', weight: 500 });
+    const noteLbl = makeSprite(' ', 0.26, { color: '#4a3826', weight: 500 });
     noteLbl.position.copy(p).add(out).add(new THREE.Vector3(0, -0.4, 0));
     scene.add(degLbl, noteLbl);
     nodes.push({ d, mesh: m, mat, color, degLbl, noteLbl, glow: 0, base: color.clone() });
@@ -84,7 +84,7 @@ export default function init(card) {
   for (let d = 1; d <= 8; d++) {
     const a = posOf(d), b = posOf(d + 7);
     const len = b.y - a.y;
-    const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.08, depthWrite: false });
+    const mat = new THREE.MeshBasicMaterial({ color: 0x3b2a1a, transparent: true, opacity: 0.08, depthWrite: false });
     const l = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, len, 6), mat);
     l.position.set(a.x, a.y + len / 2, a.z);
     scene.add(l);
@@ -192,7 +192,7 @@ export default function init(card) {
       const want = compound && [2, 4, 6].includes(l.d) ? 0.85 : 0.08;
       l.vis = damp(l.vis, 0, 1.5, dt);
       l.mat.opacity = Math.max(want, l.vis);
-      l.mat.color.set(compound && [2, 4, 6].includes(l.d) ? 0xff7a6b : 0xffffff);
+      l.mat.color.set(compound && [2, 4, 6].includes(l.d) ? 0xc0492f : 0x3b2a1a);
     }
   });
 

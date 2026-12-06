@@ -50,7 +50,7 @@ export default function init(card) {
   scene.add(speaker);
   const box = new THREE.Mesh(
     new THREE.BoxGeometry(0.7, 2.0, 2.0),
-    new THREE.MeshStandardMaterial({ color: 0x1c2130, roughness: 0.6 }),
+    new THREE.MeshStandardMaterial({ color: 0xcdbb94, roughness: 0.6 }),
   );
   box.position.x = -0.2;
   speaker.add(box);
@@ -58,13 +58,13 @@ export default function init(card) {
   coneGeo.rotateZ(-Math.PI / 2);
   const cone = new THREE.Mesh(
     coneGeo,
-    new THREE.MeshStandardMaterial({ color: 0x3a4255, roughness: 0.8, side: THREE.DoubleSide }),
+    new THREE.MeshStandardMaterial({ color: 0xa8936c, roughness: 0.8, side: THREE.DoubleSide }),
   );
   cone.position.x = 0.3;
   speaker.add(cone);
   const cap = new THREE.Mesh(
     new THREE.SphereGeometry(0.22, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2),
-    new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 0.2 }),
+    new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 0.2 }),
   );
   cap.rotation.z = -Math.PI / 2;
   cap.position.x = 0.15;
@@ -103,7 +103,7 @@ export default function init(card) {
       airGeo,
       new THREE.PointsMaterial({
         size: 0.1, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true,
-        depthWrite: false, blending: THREE.AdditiveBlending,
+        depthWrite: false, blending: THREE.NormalBlending,
       }),
     ),
   );
@@ -122,23 +122,23 @@ export default function init(card) {
   scene.add(
     new THREE.Mesh(
       ribGeo,
-      new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 0.6, side: THREE.DoubleSide }),
+      new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 0.6, side: THREE.DoubleSide }),
     ),
   );
-  const axis = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0, 0.012, 0.012), new THREE.MeshBasicMaterial({ color: 0x4a5368 }));
+  const axis = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0, 0.012, 0.012), new THREE.MeshBasicMaterial({ color: 0x7a6448 }));
   axis.position.set((X0 + X1) / 2, GRAPH_Y, 0);
   scene.add(axis);
 
-  const lblGraph = makeSprite(t('fisica.graph'), 0.34, { color: '#f2b84b', weight: 500 });
+  const lblGraph = makeSprite(t('fisica.graph'), 0.34, { color: '#c8861f', weight: 500 });
   lblGraph.position.set(X1 - 1.2, GRAPH_Y + 1.3, 0);
   scene.add(lblGraph);
-  const lblAir = makeSprite(t('fisica.air'), 0.34, { color: '#7fb3e0', weight: 500 });
+  const lblAir = makeSprite(t('fisica.air'), 0.34, { color: '#3f6f9e', weight: 500 });
   lblAir.position.set(X0 + 1.2, 0.3, 1.0);
   scene.add(lblAir);
 
   // ---------- régua (metros, escala real) ----------
   const rulerY = -2.0;
-  const rulerMat = new THREE.MeshBasicMaterial({ color: 0x8b93a6 });
+  const rulerMat = new THREE.MeshBasicMaterial({ color: 0x5a4630 });
   const ruler = new THREE.Mesh(new THREE.BoxGeometry(X1 - X0, 0.02, 0.02), rulerMat);
   ruler.position.set((X0 + X1) / 2, rulerY, 0.9);
   scene.add(ruler);
@@ -149,7 +149,7 @@ export default function init(card) {
     tick.position.set(X0 + (k / 10) * S, rulerY + h / 2, 0.9);
     scene.add(tick);
     if (big) {
-      const lab = makeSprite(`${k / 10} m`, 0.3, { color: '#9aa1b2', weight: 500 });
+      const lab = makeSprite(`${k / 10} m`, 0.3, { color: '#6b5539', weight: 500 });
       lab.position.set(X0 + (k / 10) * S, rulerY - 0.25, 0.9);
       scene.add(lab);
     }
@@ -158,14 +158,14 @@ export default function init(card) {
   // ---------- marcador de λ ----------
   const lam = new THREE.Group();
   scene.add(lam);
-  const lamMat = new THREE.MeshBasicMaterial({ color: 0x5ad1c4, toneMapped: false });
+  const lamMat = new THREE.MeshBasicMaterial({ color: 0x2f8a7c, toneMapped: false });
   const lamBar = new THREE.Mesh(new THREE.BoxGeometry(1, 0.025, 0.025), lamMat);
   const lamL = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.2, 0.025), lamMat);
   const lamR = lamL.clone();
-  const guideMat = new THREE.MeshBasicMaterial({ color: 0x5ad1c4, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
+  const guideMat = new THREE.MeshBasicMaterial({ color: 0x2f8a7c, transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide });
   const guideL = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 1), guideMat);
   const guideR = guideL.clone();
-  const lamLabel = makeSprite('λ', 0.34, { color: '#5ad1c4', weight: 600 });
+  const lamLabel = makeSprite('λ', 0.34, { color: '#2f8a7c', weight: 600 });
   lam.add(lamBar, lamL, lamR, guideL, guideR, lamLabel);
 
   // ---------- áudio ----------
@@ -216,8 +216,8 @@ export default function init(card) {
   update();
 
   // ---------- animação ----------
-  const cHi = new THREE.Color('#f2b84b');
-  const cLo = new THREE.Color('#4f8fc9');
+  const cHi = new THREE.Color('#c8861f');
+  const cLo = new THREE.Color('#2f5f8f');
   const tmp = new THREE.Color();
   const ap = airGeo.attributes.position;
   const ac = airGeo.attributes.color;

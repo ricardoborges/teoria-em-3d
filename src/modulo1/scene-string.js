@@ -72,7 +72,7 @@ export default function init(card) {
     airGeo,
     new THREE.PointsMaterial({
       size: 0.14, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true, depthWrite: false,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     }),
   );
   scene.add(air);
@@ -82,10 +82,10 @@ export default function init(card) {
   ear.position.set(X1 + 0.9, 0.1, 0);
   const earBase = ear.scale.clone();
   scene.add(ear);
-  const earLabel = makeSprite(t('notas.ear'), 0.3, { color: '#9aa1b2', weight: 500 });
+  const earLabel = makeSprite(t('notas.ear'), 0.3, { color: '#6b5539', weight: 500 });
   earLabel.position.set(X1 + 0.9, -0.85, 0);
   scene.add(earLabel);
-  const noteSprite = makeSprite(' ', 0.55, { color: '#1a1205', bg: '#f2b84b', weight: 700, padding: 0.45 });
+  const noteSprite = makeSprite(' ', 0.55, { color: '#fbf4e2', bg: '#c8861f', weight: 700, padding: 0.45 });
   noteSprite.position.set(X1 + 0.9, 1.3, 0);
   noteSprite.material.opacity = 0;
   scene.add(noteSprite);
@@ -98,8 +98,8 @@ export default function init(card) {
   let octave = 4;
   let lastPc = 0;
   const SPEED = 3.2; // velocidade visual da onda
-  const cA = new THREE.Color('#f2b84b');
-  const cB = new THREE.Color('#4f8fc9');
+  const cA = new THREE.Color('#c8861f');
+  const cB = new THREE.Color('#2f5f8f');
   const tmp = new THREE.Color();
 
   // botões das notas

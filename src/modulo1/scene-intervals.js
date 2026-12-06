@@ -63,9 +63,9 @@ export default function init(card) {
     g.position.copy(origin);
     const tube = new THREE.Mesh(
       new THREE.TubeGeometry(curve, 24, 0.035, 8),
-      new THREE.MeshBasicMaterial({ color: 0xf2b84b, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0xc8861f, toneMapped: false }),
     );
-    const label = makeSprite(String(n), 0.34, { color: '#1a1205', bg: '#f2b84b', weight: 700, padding: 0.3 });
+    const label = makeSprite(String(n), 0.34, { color: '#fbf4e2', bg: '#c8861f', weight: 700, padding: 0.3 });
     label.position.copy(curve.getPoint(0.5)).add(new THREE.Vector3(0, 0.28, 0));
     g.add(tube, label);
     g.userData.born = stage.elapsed;
@@ -83,8 +83,8 @@ export default function init(card) {
   function measure(a, b) {
     clearFx();
     claimAudio('intervals', clearFx);
-    piano.setGlow(a, '#f2b84b', 0.9);
-    piano.setGlow(b, '#5ad1c4', 0.9);
+    piano.setGlow(a, '#c8861f', 0.9);
+    piano.setGlow(b, '#2f8a7c', 0.9);
     const dir = b >= a ? 1 : -1;
     const steps = Math.abs(b - a);
     const c = audio();
@@ -99,7 +99,7 @@ export default function init(card) {
         setTimeout(() => {
           addArc(m0, m1, i);
           piano.press(m1);
-          if (i < steps) piano.setGlow(m1, '#f2b84b', 0.35);
+          if (i < steps) piano.setGlow(m1, '#c8861f', 0.35);
         }, i * dt * 1000 + 50),
       );
     }
@@ -122,7 +122,7 @@ export default function init(card) {
     if (first == null) {
       clearFx();
       first = m;
-      piano.setGlow(m, '#f2b84b', 0.9);
+      piano.setGlow(m, '#c8861f', 0.9);
       piano.press(m);
       claimAudio('intervals', clearFx);
       playTone(midiToFreq(m), { timbre: 'piano', duration: 0.5, gain: 0.26 });

@@ -12,8 +12,8 @@ import { t, lang, LANGS } from '../lib/i18n.js';
  */
 const LO = 21; // Lá0
 const HI = 108; // Dó8
-const AMBER = new THREE.Color('#f2b84b');
-const TEAL = new THREE.Color('#5ad1c4');
+const AMBER = new THREE.Color('#c8861f');
+const TEAL = new THREE.Color('#2f8a7c');
 const octName = (m) => `${name(m)}${Math.floor(m / 12) - 1}`;
 
 export default function init(card) {
@@ -34,7 +34,7 @@ export default function init(card) {
 
   // rótulos dos Dós e números das oitavas
   for (let m = 24; m <= HI; m += 12) {
-    const s = makeSprite(octName(m), 0.3, { color: '#9aa1b2', weight: 600 });
+    const s = makeSprite(octName(m), 0.3, { color: '#6b5539', weight: 600 });
     s.position.set(keyX(m), 0.05, 1.4);
     scene.add(s);
   }
@@ -42,11 +42,11 @@ export default function init(card) {
   // marcador da nota atual
   const marker = new THREE.Mesh(
     new THREE.ConeGeometry(0.14, 0.34, 16),
-    new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 0.6 }),
+    new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 0.6 }),
   );
   marker.rotation.x = Math.PI;
   scene.add(marker);
-  const markerLbl = makeSprite(' ', 0.36, { color: '#14110c', bg: '#f2b84b', weight: 700 });
+  const markerLbl = makeSprite(' ', 0.36, { color: '#fbf4e2', bg: '#c8861f', weight: 700 });
   scene.add(markerLbl);
 
   // arcos ×2 entre oitavas vizinhas
@@ -92,7 +92,7 @@ export default function init(card) {
     for (let m = LO; m <= HI; m++) if (pcOf(m) === pc) all.push(m);
     for (const m of all) {
       piano.setGlow(m, m === current ? AMBER : TEAL, m === current ? 1 : 0.65);
-      const hz = makeSprite(`${fmtHz.format(midiToFreq(m))} Hz`, 0.3, { color: m === current ? '#f2b84b' : '#9fe3da', weight: 600 });
+      const hz = makeSprite(`${fmtHz.format(midiToFreq(m))} Hz`, 0.3, { color: m === current ? '#c8861f' : '#23695f', weight: 600 });
       hz.position.set(keyX(m), 0.6, -1.45);
       scene.add(hz);
       hzLabels.push(hz);
@@ -110,8 +110,8 @@ export default function init(card) {
       const mat = new THREE.MeshBasicMaterial({ color: isCur ? AMBER : TEAL, transparent: true, opacity: isCur ? 0.95 : 0.4, toneMapped: false });
       const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, isCur ? 0.03 : 0.018, 6), mat);
       const lbl = makeSprite(isCur ? t('oitavas.arcCur') : '×2', isCur ? 0.3 : 0.28, {
-        color: isCur ? '#14110c' : '#9fe3da',
-        bg: isCur ? '#f2b84b' : null,
+        color: isCur ? '#fbf4e2' : '#23695f',
+        bg: isCur ? '#c8861f' : null,
         weight: 700,
       });
       lbl.position.set((x1 + x2) / 2, KEY_TOP + 0.82, z);

@@ -24,18 +24,18 @@ export default function init(card) {
   scene.add(ring);
 
   ring.add(
-    new THREE.Mesh(new THREE.TorusGeometry(R, 0.035, 10, 160), new THREE.MeshStandardMaterial({ color: 0x3a4357, roughness: 0.5 })),
+    new THREE.Mesh(new THREE.TorusGeometry(R, 0.035, 10, 160), new THREE.MeshStandardMaterial({ color: 0x8f7a58, roughness: 0.5 })),
   );
 
   // arcos especiais Mi–Fá e Si–Dó
   for (const [a] of [[4, 5], [11, 12]]) {
     const arc = new THREE.Mesh(
       new THREE.TorusGeometry(R, 0.09, 10, 32, (Math.PI * 2) / 12),
-      new THREE.MeshStandardMaterial({ color: 0x5ad1c4, emissive: 0x5ad1c4, emissiveIntensity: 0.6 }),
+      new THREE.MeshStandardMaterial({ color: 0x2f8a7c, emissive: 0x2f8a7c, emissiveIntensity: 0.6 }),
     );
     arc.rotation.z = angleOf(a + 1);
     ring.add(arc);
-    const lab = makeSprite(t('alteracoes.noBlack'), 0.3, { color: '#5ad1c4', weight: 500 });
+    const lab = makeSprite(t('alteracoes.noBlack'), 0.3, { color: '#2f8a7c', weight: 500 });
     lab.position.copy(posOf(a + 0.5, R - 1.15));
     ring.add(lab);
   }
@@ -58,21 +58,21 @@ export default function init(card) {
     ring.add(m);
     nodes.push(m);
     const label = nat
-      ? makeSprite(name(pc), 0.46, { color: '#f4efe4', weight: 600 })
-      : makeSprite(`${name(pc)}\n${flatName(pc)}`, 0.5, { color: '#b9b2a4', weight: 500 });
+      ? makeSprite(name(pc), 0.46, { color: '#2e2014', weight: 600 })
+      : makeSprite(`${name(pc)}\n${flatName(pc)}`, 0.5, { color: '#7a6448', weight: 500 });
     label.position.copy(posOf(pc, R + (nat ? 0.95 : 1.05)));
     ring.add(label);
   }
 
-  const center = makeSprite(t('alteracoes.center'), 0.42, { color: '#9aa1b2', weight: 500 });
+  const center = makeSprite(t('alteracoes.center'), 0.42, { color: '#6b5539', weight: 500 });
   ring.add(center);
 
   // marcador
-  const markerMat = new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 1.2 });
+  const markerMat = new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 1.2 });
   const marker = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.05, 12, 48), markerMat);
   marker.visible = false;
   ring.add(marker);
-  const markerLight = new THREE.PointLight(0xf2b84b, 8, 3);
+  const markerLight = new THREE.PointLight(0xc8861f, 8, 3);
   marker.add(markerLight);
 
   // rastros dos passos
@@ -81,7 +81,7 @@ export default function init(card) {
     const lo = Math.min(from, to);
     const arc = new THREE.Mesh(
       new THREE.TorusGeometry(R, 0.075, 10, 24, (Math.PI * 2) / 12),
-      new THREE.MeshBasicMaterial({ color: to > from ? 0xf2b84b : 0x5ad1c4, transparent: true, opacity: 0.95, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: to > from ? 0xc8861f : 0x2f8a7c, transparent: true, opacity: 0.95, toneMapped: false }),
     );
     arc.rotation.z = angleOf(lo + 1);
     arc.position.z = 0.02;
@@ -156,7 +156,7 @@ export default function init(card) {
   stage.hoverCursor(nodes);
 
   // ---------- animação ----------
-  const amber = new THREE.Color(0xf2b84b);
+  const amber = new THREE.Color(0xc8861f);
   stage.onUpdate((dt, tt) => {
     markIdx = damp(markIdx, idx, 7, dt);
     marker.position.copy(posOf(markIdx));

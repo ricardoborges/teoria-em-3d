@@ -15,8 +15,8 @@ const xOf = (s) => (s - (STEPS - 1) / 2) * DX;
 const yOf = (m) => (m - MID) * DY;
 const BOTTOM = yOf(LOW) - 0.35;
 const TOP = yOf(HIGH) + 0.25;
-const TEAL = new THREE.Color('#5ad1c4');
-const AMBER = new THREE.Color('#f2b84b');
+const TEAL = new THREE.Color('#2f8a7c');
+const AMBER = new THREE.Color('#c8861f');
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), {
@@ -29,7 +29,7 @@ export default function init(card) {
   const readout = card.querySelector('[data-readout]');
 
   // ---------- eixos ----------
-  const axisMat = new THREE.MeshBasicMaterial({ color: 0x8b93a6 });
+  const axisMat = new THREE.MeshBasicMaterial({ color: 0x5a4630 });
   const xEnd = xOf(STEPS - 1) + 0.6, xStart = xOf(0) - 0.45;
   const tAxis = new THREE.Mesh(new THREE.BoxGeometry(xEnd - xStart, 0.02, 0.02), axisMat);
   tAxis.position.set((xStart + xEnd) / 2, BOTTOM, 0);
@@ -41,15 +41,15 @@ export default function init(card) {
   const pArrow = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.2, 12), axisMat);
   pArrow.position.set(xStart, TOP, 0);
   scene.add(tAxis, tArrow, pAxis, pArrow);
-  const lblT = makeSprite(t('musica.math.axisT'), 0.36, { color: '#9aa1b2', weight: 500 });
+  const lblT = makeSprite(t('musica.math.axisT'), 0.36, { color: '#6b5539', weight: 500 });
   lblT.position.set(xEnd - 0.5, BOTTOM - 0.55, 0);
-  const lblP = makeSprite(t('musica.math.axisP'), 0.36, { color: '#9aa1b2', weight: 500 });
+  const lblP = makeSprite(t('musica.math.axisP'), 0.36, { color: '#6b5539', weight: 500 });
   lblP.position.set(xStart - 0.2, TOP + 0.45, 0);
   scene.add(lblT, lblP);
 
   // nomes das notas Dó no eixo vertical, como referência
   for (const m of [60, 72]) {
-    const s = makeSprite(`${name(m)}${Math.floor(m / 12) - 1}`, 0.3, { color: '#7d8597', weight: 500 });
+    const s = makeSprite(`${name(m)}${Math.floor(m / 12) - 1}`, 0.3, { color: '#8a7556', weight: 500 });
     s.position.set(xStart - 0.55, yOf(m), 0);
     scene.add(s);
   }
@@ -58,13 +58,13 @@ export default function init(card) {
   const ticks = [];
   for (let s = 0; s < STEPS; s += 2) {
     const bar = s % 8 === 0;
-    const mat = new THREE.MeshBasicMaterial({ color: bar ? 0x6b7489 : 0x3a4357, transparent: true, opacity: 1 });
+    const mat = new THREE.MeshBasicMaterial({ color: bar ? 0x7a6448 : 0x8f7a58, transparent: true, opacity: 1 });
     const line = new THREE.Mesh(new THREE.PlaneGeometry(bar ? 0.025 : 0.012, TOP - BOTTOM), mat);
     line.position.set(xOf(s) - DX / 2, (TOP + BOTTOM) / 2, -0.12);
     scene.add(line);
     const tick = new THREE.Mesh(
       new THREE.SphereGeometry(bar ? 0.075 : 0.05, 12, 8),
-      new THREE.MeshBasicMaterial({ color: 0xf2d14b, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0xc9a227, toneMapped: false }),
     );
     tick.position.set(xOf(s), BOTTOM, 0.02);
     scene.add(tick);
@@ -119,14 +119,14 @@ export default function init(card) {
   });
   const path = new THREE.CurvePath();
   for (let i = 0; i < linePts.length - 1; i++) path.add(new THREE.LineCurve3(linePts[i], linePts[i + 1]));
-  const pathMat = new THREE.MeshBasicMaterial({ color: 0xff9f6b, transparent: true, opacity: 0.55, toneMapped: false });
+  const pathMat = new THREE.MeshBasicMaterial({ color: 0xcf6a32, transparent: true, opacity: 0.55, toneMapped: false });
   const melodyLine = new THREE.Mesh(new THREE.TubeGeometry(path, 400, 0.018, 6), pathMat);
   scene.add(melodyLine);
 
   // cabeçote de leitura (o instante t atual)
   const head = new THREE.Mesh(
     new THREE.PlaneGeometry(DX * 0.9, TOP - BOTTOM),
-    new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: 0x3b2a1a, transparent: true, opacity: 0, depthWrite: false }),
   );
   head.position.set(xOf(0), (TOP + BOTTOM) / 2, -0.1);
   scene.add(head);

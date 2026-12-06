@@ -69,23 +69,23 @@ export default function init(card) {
   }
   const ref = makeString(-0.6);
   const part = makeString(0.6);
-  const lblRef = makeSprite(t('pitagoras.whole'), 0.32, { color: '#9aa1b2', weight: 500 });
+  const lblRef = makeSprite(t('pitagoras.whole'), 0.32, { color: '#6b5539', weight: 500 });
   lblRef.position.set(0, STR_Y + 0.35, -1.0);
   scene.add(lblRef);
-  const lblPart = makeSprite(t('pitagoras.part'), 0.32, { color: '#f2b84b', weight: 500 });
+  const lblPart = makeSprite(t('pitagoras.part'), 0.32, { color: '#c8861f', weight: 500 });
   scene.add(lblPart);
 
   // cavalete móvel (prisma triangular)
   const bridgeGeo = new THREE.CylinderGeometry(0.16, 0.16, 0.5, 3);
   bridgeGeo.rotateX(Math.PI / 2);
   bridgeGeo.rotateZ(Math.PI / 2);
-  const bridgeMat = new THREE.MeshStandardMaterial({ color: 0xf2b84b, emissive: 0xf2b84b, emissiveIntensity: 0.25, roughness: 0.4 });
+  const bridgeMat = new THREE.MeshStandardMaterial({ color: 0xc8861f, emissive: 0xc8861f, emissiveIntensity: 0.25, roughness: 0.4 });
   const bridge = new THREE.Mesh(bridgeGeo, bridgeMat);
   bridge.position.set(0, 0.45, 0.6);
   scene.add(bridge);
   const bridgeHit = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.8, 0.9), new THREE.MeshBasicMaterial({ visible: false }));
   scene.add(bridgeHit);
-  const dragHint = makeSprite(`↔ ${t('pitagoras.drag')}`, 0.28, { color: '#cfc8b8', weight: 500 });
+  const dragHint = makeSprite(`↔ ${t('pitagoras.drag')}`, 0.28, { color: '#4a3826', weight: 500 });
   scene.add(dragHint);
 
   // ---------- estado ----------
@@ -172,7 +172,7 @@ export default function init(card) {
   stage.hoverCursor([bridgeHit], (obj) => (bridgeMat.emissiveIntensity = obj ? 0.8 : 0.25));
 
   // ---------- animação ----------
-  const amber = new THREE.Color(0xf2b84b);
+  const amber = new THREE.Color(0xc8861f);
   stage.onUpdate((dt, tt) => {
     pVis = damp(pVis, p, 10, dt);
     const xb = XA + pVis * L;

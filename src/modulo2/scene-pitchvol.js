@@ -33,24 +33,24 @@ export default function init(card) {
   // ---------- painel ----------
   const pad = new THREE.Mesh(
     new THREE.PlaneGeometry(W, H),
-    new THREE.MeshBasicMaterial({ color: 0x141a26, transparent: true, opacity: 0.92 }),
+    new THREE.MeshBasicMaterial({ color: 0xf3ead4, transparent: true, opacity: 0.92 }),
   );
   scene.add(pad);
   // gradiente: cores das alturas (grave = quente escuro, agudo = claro)
   const border = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.PlaneGeometry(W, H)),
-    new THREE.LineBasicMaterial({ color: 0x323a4d }),
+    new THREE.LineBasicMaterial({ color: 0xa8936c }),
   );
   scene.add(border);
 
   // linhas das notas Lá (oitavas) e rótulos
-  const gridMat = new THREE.MeshBasicMaterial({ color: 0x262e40 });
+  const gridMat = new THREE.MeshBasicMaterial({ color: 0xd2c19c });
   for (let m = LOW; m <= HIGH; m += 12) {
     const line = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.012), gridMat);
     line.position.set(0, yOf(m), 0.001);
     scene.add(line);
     const s = makeSprite(`${name(m)}${Math.floor(m / 12) - 1} · ${fmtHz.format(midiToFreq(m))} Hz`, 0.3, {
-      color: '#7d8597',
+      color: '#8a7556',
       weight: 500,
     });
     s.position.set(-W / 2 - 1.15, yOf(m), 0);
@@ -63,7 +63,7 @@ export default function init(card) {
   }
 
   // eixos com setas
-  const axisMat = new THREE.MeshBasicMaterial({ color: 0x8b93a6 });
+  const axisMat = new THREE.MeshBasicMaterial({ color: 0x5a4630 });
   const arrow = (x, y, rot) => {
     const c = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 12), axisMat);
     c.position.set(x, y, 0.01);
@@ -72,23 +72,23 @@ export default function init(card) {
   };
   arrow(-W / 2, H / 2 + 0.12, 0);
   arrow(W / 2 + 0.12, -H / 2, -Math.PI / 2);
-  const lbl = (txt, x, y, color = '#cfc8b8') => {
+  const lbl = (txt, x, y, color = '#4a3826') => {
     const s = makeSprite(txt, 0.36, { color, weight: 600 });
     s.position.set(x, y, 0.02);
     scene.add(s);
     return s;
   };
-  lbl(t('conceitos.pv.high'), -W / 2 + 0.1, H / 2 + 0.42, '#9fe3da');
-  lbl(t('conceitos.pv.low'), -W / 2 + 0.1, -H / 2 - 0.3, '#ffb27a');
+  lbl(t('conceitos.pv.high'), -W / 2 + 0.1, H / 2 + 0.42, '#23695f');
+  lbl(t('conceitos.pv.low'), -W / 2 + 0.1, -H / 2 - 0.3, '#a8521f');
   lbl(t('conceitos.pv.soft'), -W / 2 + 0.75, -H / 2 - 0.62);
   lbl(t('conceitos.pv.loud'), W / 2 - 0.55, -H / 2 - 0.62);
-  lbl(t('conceitos.pv.axisPitch'), -W / 2 - 1.15, H / 2 + 0.42, '#9aa1b2');
-  lbl(t('conceitos.pv.axisVol'), 0, -H / 2 - 0.62, '#9aa1b2');
+  lbl(t('conceitos.pv.axisPitch'), -W / 2 - 1.15, H / 2 + 0.42, '#6b5539');
+  lbl(t('conceitos.pv.axisVol'), 0, -H / 2 - 0.62, '#6b5539');
 
   // ---------- onda ----------
   const waveFrame = new THREE.Mesh(
     new THREE.PlaneGeometry(W, 1.5),
-    new THREE.MeshBasicMaterial({ color: 0x10151f, transparent: true, opacity: 0.9 }),
+    new THREE.MeshBasicMaterial({ color: 0xe9dcbc, transparent: true, opacity: 0.9 }),
   );
   waveFrame.position.set(0, WAVE_Y, -0.01);
   scene.add(waveFrame);
@@ -101,11 +101,11 @@ export default function init(card) {
   const waveGeo = new THREE.BufferGeometry();
   waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePos, 3));
   waveGeo.setIndex(waveIdx);
-  const waveMat = new THREE.MeshBasicMaterial({ color: 0xf2b84b, toneMapped: false, side: THREE.DoubleSide });
+  const waveMat = new THREE.MeshBasicMaterial({ color: 0xc8861f, toneMapped: false, side: THREE.DoubleSide });
   const wave = new THREE.Mesh(waveGeo, waveMat);
   wave.position.y = WAVE_Y;
   scene.add(wave);
-  const waveLbl = makeSprite(' ', 0.3, { color: '#9aa1b2', weight: 500 });
+  const waveLbl = makeSprite(' ', 0.3, { color: '#6b5539', weight: 500 });
   waveLbl.position.set(W / 2 - 1.7, WAVE_Y - 0.56, 0.02);
   scene.add(waveLbl);
 
@@ -120,19 +120,19 @@ export default function init(card) {
   const rings = [0, 1, 2].map((k) => {
     const r = new THREE.Mesh(
       new THREE.RingGeometry(0.24, 0.27, 48),
-      new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0, toneMapped: false }),
     );
     r.position.z = 0.15;
     r.userData.phase = k / 3;
     scene.add(r);
     return r;
   });
-  const guideMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.18 });
+  const guideMat = new THREE.MeshBasicMaterial({ color: 0x3b2a1a, transparent: true, opacity: 0.18 });
   const hGuide = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.02), guideMat);
   const vGuide = new THREE.Mesh(new THREE.PlaneGeometry(0.02, 1), guideMat);
   scene.add(hGuide, vGuide);
-  const noteTag = makeSprite(' ', 0.36, { color: '#14110c', bg: '#f2b84b', weight: 700 });
-  const volTag = makeSprite(' ', 0.32, { color: '#14110c', bg: '#cfc8b8', weight: 700 });
+  const noteTag = makeSprite(' ', 0.36, { color: '#fbf4e2', bg: '#c8861f', weight: 700 });
+  const volTag = makeSprite(' ', 0.32, { color: '#fbf4e2', bg: '#4a3826', weight: 700 });
   scene.add(noteTag, volTag);
 
   // estado: intensidade 0..1, altura em midi (contínuo)

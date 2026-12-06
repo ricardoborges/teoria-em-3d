@@ -38,11 +38,11 @@ export default function init(card) {
   // referência: as 12 posições do temperamento igual
   const ghost = new THREE.Mesh(
     new THREE.TorusGeometry(R0 + 12 * DR + 0.45, 0.012, 6, 200),
-    new THREE.MeshBasicMaterial({ color: 0x323a4d }),
+    new THREE.MeshBasicMaterial({ color: 0xa8936c }),
   );
   disk.add(ghost);
   for (let i = 0; i < 12; i++) {
-    const tick = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.25, 0.02), new THREE.MeshBasicMaterial({ color: 0x4a5368 }));
+    const tick = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.25, 0.02), new THREE.MeshBasicMaterial({ color: 0x7a6448 }));
     const p = polar(i * 100, R0 + 12 * DR + 0.45);
     tick.position.copy(p);
     tick.rotation.z = angleOf(i * 100) - Math.PI / 2;
@@ -69,7 +69,7 @@ export default function init(card) {
     m.scale.setScalar(0.001);
     m.userData.pop = 1;
     disk.add(m);
-    const lab = makeSprite(names[i], 0.32, { color: '#ece6d9', weight: 600 });
+    const lab = makeSprite(names[i], 0.32, { color: '#2e2014', weight: 600 });
     lab.position.copy(polar(cents, r + (i === 12 ? 0.55 : -0.45)));
     disk.add(lab);
     nodes.push({ m, lab });
@@ -81,7 +81,7 @@ export default function init(card) {
     // corda reta entre as duas notas: o conjunto forma a estrela do ciclo de quintas
     const a = polar(startC, r0), b = polar((i * FIFTH) % 1200, r1);
     const geo = new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 32, 0.025, 6);
-    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.75, toneMapped: false }));
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.75, toneMapped: false }));
     geo.setDrawRange(0, 0);
     mesh.userData.grow = 0;
     disk.add(mesh);
@@ -95,10 +95,10 @@ export default function init(card) {
     for (let s = 0; s <= 16; s++) pts.push(polar((s / 16) * comma, r));
     gapArc = new THREE.Mesh(
       new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 0.06, 8),
-      new THREE.MeshBasicMaterial({ color: 0xff7a6b, toneMapped: false }),
+      new THREE.MeshBasicMaterial({ color: 0xc0492f, toneMapped: false }),
     );
     disk.add(gapArc);
-    gapLabel = makeSprite(`${t('quintas.commaLabel')} ≈ ${fmt(comma, 2)}¢`, 0.34, { color: '#1a0805', bg: '#ff7a6b', weight: 700, padding: 0.4 });
+    gapLabel = makeSprite(`${t('quintas.commaLabel')} ≈ ${fmt(comma, 2)}¢`, 0.34, { color: '#fbf4e2', bg: '#c0492f', weight: 700, padding: 0.4 });
     gapLabel.position.copy(polar(comma / 2, r + 0.75));
     disk.add(gapLabel);
   }

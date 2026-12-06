@@ -19,8 +19,8 @@ const STRING_SP = 0.3;
 const fretX = (n) => SCALE_L * (1 - Math.pow(2, -n / 12));
 const fretCenter = (n) => (n === 0 ? -0.35 : (fretX(n - 1) + fretX(n)) / 2);
 const MAJ_SEMIS = [0, 2, 4, 5, 7, 9, 11];
-const AMBER = new THREE.Color('#f2b84b');
-const TEAL = new THREE.Color('#5ad1c4');
+const AMBER = new THREE.Color('#c8861f');
+const TEAL = new THREE.Color('#2f8a7c');
 
 /** Casa da tônica na 6ª corda (Mi grave) para uma classe de altura. */
 const rootFret = (pc) => {
@@ -94,25 +94,25 @@ export default function init(card) {
     str.rotation.z = Math.PI / 2;
     str.position.set(neckLen / 2 - 0.45, 0.16, zOf(s));
     neck.add(str);
-    const lab = makeSprite(name(open), 0.3, { color: '#cfc8b8', weight: 600 });
+    const lab = makeSprite(name(open), 0.3, { color: '#4a3826', weight: 600 });
     lab.position.set(-1.95, 0.2, zOf(s));
     neck.add(lab);
   });
   for (let n = 1; n <= FRETS; n++) {
-    const lab = makeSprite(String(n), 0.3, { color: '#7d8597', weight: 500 });
+    const lab = makeSprite(String(n), 0.3, { color: '#8a7556', weight: 500 });
     lab.position.set(fretCenter(n), 0.1, boardW / 2 + 0.25);
     neck.add(lab);
   }
 
   // moldura que mostra a "caixa" do desenho
-  const boxMat = new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.1, depthWrite: false });
+  const boxMat = new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.1, depthWrite: false });
   const box = new THREE.Mesh(new THREE.PlaneGeometry(1, boardW + 0.1), boxMat);
   box.rotation.x = -Math.PI / 2;
   box.position.y = 0.115;
   neck.add(box);
   const boxEdge = new THREE.LineSegments(
     new THREE.EdgesGeometry(new THREE.PlaneGeometry(1, boardW + 0.1)),
-    new THREE.LineBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.6 }),
+    new THREE.LineBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.6 }),
   );
   boxEdge.rotation.x = -Math.PI / 2;
   boxEdge.position.y = 0.12;
@@ -124,7 +124,7 @@ export default function init(card) {
   const dots = SHAPE.map(({ s, rel, deg }) => {
     const color = deg === 0 ? AMBER : TEAL;
     const mesh = new THREE.Mesh(dotGeo, new THREE.MeshBasicMaterial({ color: color.clone(), toneMapped: false }));
-    const lab = makeSprite(' ', 0.25, { color: '#14110c', weight: 700, depthTest: false });
+    const lab = makeSprite(' ', 0.25, { color: '#fbf4e2', weight: 700, depthTest: false });
     lab.renderOrder = 2;
     neck.add(mesh, lab);
     return { s, rel, deg, mesh, lab, x: fretCenter(5 + rel), glow: 0, color };

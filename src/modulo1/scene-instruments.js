@@ -12,9 +12,9 @@ const FRETS = 12;
 const TUNING = [64, 59, 55, 50, 45, 40]; // E B G D A E (aguda → grave)
 const STRING_SP = 0.3;
 const fretX = (n) => SCALE_L * (1 - Math.pow(2, -n / 12));
-const AMBER = new THREE.Color('#f2b84b');
-const TEAL = new THREE.Color('#5ad1c4');
-const NEUTRAL = new THREE.Color('#8b93a6');
+const AMBER = new THREE.Color('#c8861f');
+const TEAL = new THREE.Color('#2f8a7c');
+const NEUTRAL = new THREE.Color('#7a6448');
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), {
@@ -71,13 +71,13 @@ export default function init(card) {
     str.rotation.z = Math.PI / 2;
     str.position.set(neckLen / 2 - 0.45, 0.16, zOf(s));
     neck.add(str);
-    const lab = makeSprite(name(open), 0.32, { color: '#cfc8b8', weight: 600 });
+    const lab = makeSprite(name(open), 0.32, { color: '#4a3826', weight: 600 });
     lab.position.set(-2.15, 0.2, zOf(s));
     neck.add(lab);
   });
   for (let n = 0; n <= FRETS; n++) {
     const x = n === 0 ? -0.35 : (fretX(n - 1) + fretX(n)) / 2;
-    const lab = makeSprite(String(n), 0.3, { color: '#7d8597', weight: 500 });
+    const lab = makeSprite(String(n), 0.3, { color: '#8a7556', weight: 500 });
     lab.position.set(x, 0.1, boardW / 2 + 0.3);
     neck.add(lab);
   }
@@ -92,7 +92,7 @@ export default function init(card) {
       const mat = new THREE.MeshBasicMaterial({ color: NEUTRAL.clone(), transparent: true, opacity: 0, toneMapped: false });
       const d = new THREE.Mesh(dotGeo, mat);
       d.position.set(x, 0.2, zOf(s));
-      const lab = makePlaneLabel(name(midi % 12), 0.17, { color: '#14110c', weight: 700 });
+      const lab = makePlaneLabel(name(midi % 12), 0.17, { color: '#fbf4e2', weight: 700 });
       lab.rotation.x = -Math.PI / 2;
       lab.position.y = 0.025;
       lab.material.opacity = 0;

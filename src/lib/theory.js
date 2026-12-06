@@ -90,4 +90,4 @@ export function intervalShort(deg, q) {
 }
 
 /** Cor por qualidade (a mesma na cena e no texto). */
-export const Q_COLOR = { J: '#5ad1c4', M: '#f2b84b', m: '#a58bff', A: '#ff7a6b', d: '#ff7a6b' };
+export const Q_COLOR = { J: '#2f8a7c', M: '#c8861f', m: '#6a58b0', A: '#c0492f', d: '#c0492f' };

@@ -54,7 +54,7 @@ export function initPage({ content, loaders, stopButtons = [] }) {
           .then((m) => m.default(card))
           .catch((err) => {
             console.error(`[cena ${key}]`, err);
-            card.querySelector('[data-stage]').innerHTML = `<p style="padding:24px;color:#ff7a6b">WebGL: ${err.message}</p>`;
+            card.querySelector('[data-stage]').innerHTML = `<p style="padding:24px;color:#c0492f">WebGL: ${err.message}</p>`;
           }),
       );
     }

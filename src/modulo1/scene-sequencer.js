@@ -13,10 +13,10 @@ const SCALE = [60, 62, 64, 65, 67, 69, 71, 72]; // Dó maior, uma oitava
 // melodia original simples (linha = grau da escala, -1 = silêncio)
 const MELODY = [2, -1, 4, 5, 4, -1, 2, 1, 0, -1, 2, 4, 7, -1, -1, -1];
 
-const AMBER = new THREE.Color('#f2b84b');
-const TEAL = new THREE.Color('#5ad1c4');
-const OFF = new THREE.Color('#252c3b');
-const ON = new THREE.Color('#f6d9a0');
+const AMBER = new THREE.Color('#c8861f');
+const TEAL = new THREE.Color('#2f8a7c');
+const OFF = new THREE.Color('#b9a57e');
+const ON = new THREE.Color('#e0a640');
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), {
@@ -30,7 +30,7 @@ export default function init(card) {
   // chão
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(9, 64),
-    new THREE.MeshStandardMaterial({ color: 0x0f131c, roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 0.95 }),
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.2;
@@ -40,7 +40,7 @@ export default function init(card) {
   for (let g = 0; g < 4; g++) {
     const plate = new THREE.Mesh(
       new RoundedBoxGeometry(SP * 4 - 0.12, 0.06, SP * ROWS + 0.1, 2, 0.03),
-      new THREE.MeshStandardMaterial({ color: g % 2 ? 0x161b27 : 0x1a2030, roughness: 0.8 }),
+      new THREE.MeshStandardMaterial({ color: g % 2 ? 0xdccca6 : 0xd3c29b, roughness: 0.8 }),
     );
     plate.position.set((g * 4 + 1.5 - (COLS - 1) / 2) * SP, -0.12, 0);
     stage.scene.add(plate);
@@ -66,7 +66,7 @@ export default function init(card) {
 
   // rótulos das linhas
   SCALE.forEach((midi, r) => {
-    const s = makeSprite(name(midi % 12), 0.32, { color: '#cfc8b8', weight: 500 });
+    const s = makeSprite(name(midi % 12), 0.32, { color: '#4a3826', weight: 500 });
     s.position.set(-(COLS / 2) * SP - 0.45, 0.1, ((ROWS - 1) / 2 - r) * SP);
     stage.scene.add(s);
   });
@@ -74,7 +74,7 @@ export default function init(card) {
   // cabeçote de leitura
   const head = new THREE.Mesh(
     new THREE.BoxGeometry(SP * 0.95, 0.9, SP * ROWS + 0.3),
-    new THREE.MeshBasicMaterial({ color: 0xf2b84b, transparent: true, opacity: 0.0, depthWrite: false }),
+    new THREE.MeshBasicMaterial({ color: 0xc8861f, transparent: true, opacity: 0.0, depthWrite: false }),
   );
   head.position.y = 0.3;
   stage.scene.add(head);

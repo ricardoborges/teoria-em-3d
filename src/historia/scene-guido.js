@@ -22,7 +22,7 @@ export default function init(card) {
   const readout = card.querySelector('[data-readout]');
   const verses = t('guido.verses');
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(8, 64), new THREE.MeshStandardMaterial({ color: 0x0f131c, roughness: 1 }));
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(8, 64), new THREE.MeshStandardMaterial({ color: 0xd9c9a3, roughness: 1 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = BOTTOM;
   scene.add(floor);
@@ -58,9 +58,9 @@ export default function init(card) {
   // orbe que pula de degrau em degrau
   const orb = new THREE.Mesh(
     new THREE.SphereGeometry(0.16, 24, 16),
-    new THREE.MeshStandardMaterial({ color: 0xfff1c8, emissive: 0xf2b84b, emissiveIntensity: 1.6 }),
+    new THREE.MeshStandardMaterial({ color: 0xfff1c8, emissive: 0xc8861f, emissiveIntensity: 1.6 }),
   );
-  const orbLight = new THREE.PointLight(0xf2b84b, 6, 4);
+  const orbLight = new THREE.PointLight(0xc8861f, 6, 4);
   orb.add(orbLight);
   scene.add(orb);
   let orbFrom = new THREE.Vector3(), orbTo = new THREE.Vector3(), orbT = 1;
@@ -127,7 +127,7 @@ export default function init(card) {
   });
 
   // ---------- animação ----------
-  const amber = new THREE.Color(0xf2b84b);
+  const amber = new THREE.Color(0xc8861f);
   stage.onUpdate((dt, tt) => {
     orbT = Math.min(1, orbT + dt * 3.2);
     const e = orbT;

@@ -15,7 +15,7 @@ const F_VIS = 0.5; // frequência visual da fundamental (Hz)
 const FUNDAMENTALS = [36, 33, 40]; // Dó2, Lá1, Mi2
 // família de cada harmônico em relação à fundamental (vale para qualquer fundamental)
 const FAMILY = { 1: 'root', 2: 'root', 4: 'root', 8: 'root', 3: 'fifth', 6: 'fifth', 5: 'third', 7: 'other' };
-const FAM_COLOR = { root: '#f2b84b', fifth: '#5ad1c4', third: '#a58bff', other: '#7d8597' };
+const FAM_COLOR = { root: '#c8861f', fifth: '#2f8a7c', third: '#6a58b0', other: '#8a7556' };
 
 const fmt = (n) => new Intl.NumberFormat(LANGS[lang], { maximumFractionDigits: n < 100 ? 1 : 0 }).format(n);
 const noteLabel = (midi, flat = false) => `${flat ? flatName(midi) : name(midi)}${Math.floor(midi / 12) - 1}`;
@@ -52,7 +52,7 @@ export default function init(card) {
 
   const pegMat = new THREE.MeshStandardMaterial({ color: 0x3a281c, roughness: 0.7 });
   const nodeGeo = new THREE.SphereGeometry(0.05, 12, 8);
-  const nodeMat = new THREE.MeshBasicMaterial({ color: 0x5ad1c4, toneMapped: false });
+  const nodeMat = new THREE.MeshBasicMaterial({ color: 0x2f8a7c, toneMapped: false });
   const strings = [];
   const hitboxes = [];
   for (let n = 1; n <= NH; n++) {
@@ -88,7 +88,7 @@ export default function init(card) {
   }
 
   // corda-soma
-  const sum = makeString(0.04, 0xf2b84b, 0x6b4a10);
+  const sum = makeString(0.04, 0xc8861f, 0x6b4a10);
   sum.position.y = SUM_Y;
   scene.add(sum);
   for (const x of [-L / 2, L / 2]) {
@@ -96,11 +96,11 @@ export default function init(card) {
     peg.position.set(x, SUM_Y, 0);
     scene.add(peg);
   }
-  const sumLabel = makeSprite(t('harmonicos.sum'), 0.36, { color: '#f2b84b', weight: 600 });
+  const sumLabel = makeSprite(t('harmonicos.sum'), 0.36, { color: '#c8861f', weight: 600 });
   sumLabel.position.set(0, SUM_Y + 0.62, 0);
   scene.add(sumLabel);
   let sumGlow = 0;
-  const sep = new THREE.Mesh(new THREE.BoxGeometry(L + 1.5, 0.01, 0.01), new THREE.MeshBasicMaterial({ color: 0x323a4d }));
+  const sep = new THREE.Mesh(new THREE.BoxGeometry(L + 1.5, 0.01, 0.01), new THREE.MeshBasicMaterial({ color: 0xa8936c }));
   sep.position.y = (Y0 + (NH - 1) * GAP + SUM_Y) / 2;
   scene.add(sep);
 

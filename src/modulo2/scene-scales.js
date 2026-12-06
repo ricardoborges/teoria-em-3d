@@ -14,10 +14,10 @@ import { MAJOR, MINOR, MAJOR_ROOTS, MINOR_ROOTS, buildScale, spell, pcOfNote } f
 const STEP_H = 0.17;
 const BASE_H = 0.3;
 const Z_STAIR = -2.1;
-const AMBER = new THREE.Color('#f2b84b');
-const CORAL = new THREE.Color('#ff7a6b');
-const VIOLET = new THREE.Color('#a58bff');
-const TEAL = new THREE.Color('#5ad1c4');
+const AMBER = new THREE.Color('#c8861f');
+const CORAL = new THREE.Color('#c0492f');
+const VIOLET = new THREE.Color('#6a58b0');
+const TEAL = new THREE.Color('#2f8a7c');
 
 export default function init(card) {
   const stage = new Stage(card.querySelector('[data-stage]'), {
@@ -36,12 +36,12 @@ export default function init(card) {
   // ---------- blocos ----------
   const blocks = [];
   for (let i = 0; i < 8; i++) {
-    const mat = new THREE.MeshStandardMaterial({ color: 0x2b3346, roughness: 0.45, emissive: new THREE.Color(0) });
+    const mat = new THREE.MeshStandardMaterial({ color: 0xcdb98f, roughness: 0.45, emissive: new THREE.Color(0) });
     const b = new THREE.Mesh(new RoundedBoxGeometry(0.44, 1, 0.7, 2, 0.05), mat);
     b.position.set(0, 0, Z_STAIR);
     scene.add(b);
-    const nameLbl = makeSprite(' ', 0.34, { color: '#ece6d9', weight: 700 });
-    const degLbl = makeSprite(String(i + 1), 0.26, { color: '#f2b84b', weight: 600, font: '"IBM Plex Mono", monospace' });
+    const nameLbl = makeSprite(' ', 0.34, { color: '#2e2014', weight: 700 });
+    const degLbl = makeSprite(String(i + 1), 0.26, { color: '#c8861f', weight: 600, font: '"IBM Plex Mono", monospace' });
     scene.add(nameLbl, degLbl);
     // "fantasma" da outra escala (comparação)
     const ghost = new THREE.Mesh(
@@ -54,7 +54,7 @@ export default function init(card) {
   }
   const steps = [];
   for (let i = 0; i < 7; i++) {
-    const s = makeSprite('T', 0.3, { color: '#14110c', bg: '#f2b84b', weight: 700 });
+    const s = makeSprite('T', 0.3, { color: '#fbf4e2', bg: '#c8861f', weight: 700 });
     scene.add(s);
     steps.push({ s, x: 0, y: 0 });
   }
@@ -111,11 +111,11 @@ export default function init(card) {
       b.diff = sem[i] !== semO[i];
       const n = scale[i % 7];
       b.nameLbl.userData.setText(spell(n));
-      b.mat.color.set(i === 0 || i === 7 ? 0x6b5420 : b.diff && compare ? 0x4a3d78 : 0x2b3346);
+      b.mat.color.set(i === 0 || i === 7 ? 0xd9a548 : b.diff && compare ? 0x9d8fd0 : 0xcdb98f);
     });
     steps.forEach((st, i) => {
       const half = pattern[i] === 1;
-      st.s.userData.setText(half ? t('escalas.S') : t('escalas.T'), { bg: half ? '#ff7a6b' : '#f2b84b' });
+      st.s.userData.setText(half ? t('escalas.S') : t('escalas.T'), { bg: half ? '#c0492f' : '#c8861f' });
     });
     piano.clearGlow();
     midis.forEach((m, i) => piano.setGlow(m, i === 0 || i === 7 ? AMBER : TEAL, 0.55));

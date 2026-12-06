@@ -6,7 +6,7 @@ const FONT = '"IBM Plex Sans", system-ui, sans-serif';
 export function textTexture(text, o = {}) {
   const {
     size = 64,
-    color = '#f4efe4',
+    color = '#2e2014',
     bg = null,
     weight = 600,
     padding = 0.35,
