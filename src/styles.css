@@ -638,3 +638,16 @@ a.btn, a.btn:visited { display: inline-block; text-decoration: none; color: var(
   border-left: 3px solid var(--q); background: color-mix(in srgb, var(--q) 9%, transparent);
 }
 .q-legend b { display: block; font: 600 16px var(--serif); color: var(--q); margin-bottom: 2px; }
+
+/* ---------- link do menu global para o jogo ---------- */
+.game-link {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  padding: 6px 12px; border-radius: 99px; text-decoration: none;
+  font: 600 13px var(--sans); color: var(--on-accent); background: var(--teal);
+  transition: background .2s, transform .15s;
+}
+.game-link:hover { background: #1f5f56; transform: translateY(-1px); }
+.game-link::before { content: '◆'; font-size: 10px; }
+@media (max-width: 980px) {
+  .game-link span { display: none; }
+}

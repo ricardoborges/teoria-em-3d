@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O conceito fundamental mais importante · Jogo 3D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="game-page">
+    <header class="topbar">
+      <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="nav.brand"></span></a>
+      <nav class="toc" aria-label="Navegação">
+        <a href="./index.html" data-i18n="nav.back"></a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma / Language">
+        <button data-lang="pt">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+    </header>
+
+    <div class="game-shell">
+      <div class="game-stage" id="game-stage"></div>
+
+      <nav class="g-map" id="g-map" data-i18n-aria-label="ui.map"></nav>
+
+      <aside class="g-panel" aria-live="polite">
+        <div class="g-panel-head">
+          <p class="kicker" id="g-kicker"></p>
+          <span class="g-step" id="g-step"></span>
+        </div>
+        <h2 id="g-title"></h2>
+        <div class="g-text" id="g-text"></div>
+        <div class="g-objective" id="g-objective" hidden>
+          <div class="g-obj-head">
+            <span class="g-obj-label" data-i18n="ui.objective"></span>
+            <span class="g-miss" id="g-miss"></span>
+          </div>
+          <p id="g-obj-text"></p>
+          <div class="g-pips" id="g-pips"></div>
+        </div>
+        <div class="g-tray" id="g-tray" hidden></div>
+        <div class="g-actions" id="g-actions"></div>
+      </aside>
+
+      <div class="g-toast" id="g-toast" role="status"></div>
+
+      <!-- tela inicial -->
+      <section class="g-overlay" id="g-start" hidden>
+        <div class="g-card">
+          <p class="kicker" data-i18n="start.kicker"></p>
+          <h1 data-i18n="start.title"></h1>
+          <div class="g-lead" id="g-start-lead"></div>
+          <p class="g-goals-title" data-i18n="start.goalsTitle"></p>
+          <ol class="g-goals" id="g-goals"></ol>
+          <div class="g-card-actions" id="g-start-actions"></div>
+          <p class="g-hint" data-i18n="start.hint"></p>
+        </div>
+      </section>
+
+      <!-- fase concluída -->
+      <section class="g-overlay" id="g-clear" hidden>
+        <div class="g-card">
+          <p class="kicker" id="g-clear-kicker"></p>
+          <h2 id="g-clear-title"></h2>
+          <div class="g-stars" id="g-clear-stars"></div>
+          <p class="g-goals-title" data-i18n="ui.learned"></p>
+          <div class="g-summary" id="g-clear-body"></div>
+          <div class="g-card-actions" id="g-clear-actions"></div>
+        </div>
+      </section>
+
+      <!-- final -->
+      <section class="g-overlay" id="g-final" hidden>
+        <div class="g-card wide">
+          <p class="kicker" data-i18n="final.kicker"></p>
+          <h2 data-i18n="final.title"></h2>
+          <p class="g-lead" data-i18n="final.lead"></p>
+          <ul class="g-final-list" id="g-final-list"></ul>
+          <p class="g-next" data-i18n="final.next"></p>
+          <div class="g-card-actions">
+            <button class="btn ghost" id="g-final-again" data-i18n="ui.playAgain"></button>
+            <a class="btn primary" href="./index.html" data-i18n="ui.home"></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./src/jogo/main.js"></script>
+  </body>
+</html>

@@ -52,8 +52,24 @@ export function applyDom(root = document) {
   if (title !== 'meta.title') document.title = title;
 }
 
+/**
+ * Item de menu global que leva ao jogo 3D de intervalos.
+ * Fica no topo de todas as páginas, antes da troca de idioma.
+ */
+function addGameLink(root) {
+  const sw = root.querySelector('.topbar .lang-switch');
+  if (!sw || document.body.classList.contains('game-page') || root.querySelector('.game-link')) return;
+  const a = document.createElement('a');
+  a.className = 'game-link';
+  a.href = './jogo-intervalos.html';
+  a.title = lang === 'pt' ? 'O conceito fundamental mais importante · Jogo 3D' : 'The most important fundamental concept · 3D Game';
+  a.innerHTML = `<span>${lang === 'pt' ? 'Jogo 3D: Intervalos' : '3D Game: Intervals'}</span>`;
+  sw.before(a);
+}
+
 /** Botões de idioma: <button data-lang="pt"> */
 export function bindLangSwitch(root = document) {
+  addGameLink(root);
   root.querySelectorAll('[data-lang]').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     b.addEventListener('click', () => {
