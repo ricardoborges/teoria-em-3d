@@ -14,7 +14,10 @@
   <body>
     <header class="topbar">
       <a class="brand" href="./index.html"><span class="brand-mark">♪</span> <span data-i18n="brand"></span></a>
-      <span class="spacer" style="flex: 1"></span>
+      <nav class="toc" aria-label="Navegação">
+        <a href="#trilha" data-i18n="navTrail"></a>
+        <a href="#modulos" data-i18n="navModules"></a>
+      </nav>
       <div class="lang-switch" role="group" aria-label="Idioma / Language">
         <button data-lang="pt">PT</button>
         <button data-lang="en">EN</button>
@@ -26,12 +29,32 @@
         <div class="copy">
           <p class="kicker" data-i18n="kicker"></p>
           <h1 data-i18n="title"></h1>
-          <p class="lead" data-i18n="lead"></p>
-          <p><a class="btn primary" href="./modulo-1.html" data-i18n="cta"></a></p>
+          <div class="hero-prose" data-i18n="lead"></div>
+          <div class="hero-actions">
+            <a class="btn primary" href="#trilha" data-i18n="ctaTrail"></a>
+            <a class="btn" href="./modulo-1.html" data-i18n="cta"></a>
+          </div>
         </div>
       </section>
-      <h2 data-i18n="modulesTitle"></h2>
-      <div class="modules" id="modules"></div>
+
+      <section class="trail-section" id="trilha">
+        <div class="section-head">
+          <p class="kicker" data-i18n="trailKicker"></p>
+          <h2 data-i18n="trailTitle"></h2>
+          <p class="lead" data-i18n="trailLead"></p>
+        </div>
+
+        <ol class="blocks-grid" id="blocks-grid"></ol>
+      </section>
+
+      <section class="modules-section" id="modulos">
+        <div class="section-head">
+          <p class="kicker" data-i18n="modulesKicker"></p>
+          <h2 data-i18n="modulesTitle"></h2>
+          <p class="lead" data-i18n="modulesLead"></p>
+        </div>
+        <div class="module-groups" id="modules"></div>
+      </section>
     </main>
     <footer class="footer"><p data-i18n="footer"></p></footer>
     <script type="module" src="./src/home/main.js"></script>

@@ -29,7 +29,18 @@ export default {
     hero: {
       kicker: 'Módulo 1',
       title: 'Definições <em>básicas</em>',
-      lead: 'Antes de acordes, escalas e improviso, vale entender do que a música é feita. Neste módulo, cada conceito vem com uma cena interativa: clique, gire, escute.',
+      lead: 'Antes de acordes, escalas e improviso, vale entender do que a música é feita. Neste módulo você constrói os três primeiros blocos da trilha (Som → Nota → base dos Intervalos) com cenas 3D interativas.',
+      trail: {
+        summary: 'Construindo os blocos 01, 02 e a régua do 03',
+        steps: {
+          som: { status: 'active', href: '#fisica', tag: 'aqui' },
+          nota: { status: 'active', href: '#notas', tag: 'aqui' },
+          intervalo: { status: 'active', href: '#tons', tag: 'base' },
+          escala: { status: 'upcoming', href: './modulo-2.html' },
+          acorde: { status: 'upcoming', href: './modulo-3.html' },
+          campo: { status: 'upcoming' },
+        },
+      },
       topics: [
         ['musica', 'O que é música'],
         ['notas', 'O que são notas musicais'],
@@ -294,7 +305,18 @@ export default {
     hero: {
       kicker: 'Module 1',
       title: 'The <em>basics</em>',
-      lead: 'Before chords, scales and improvisation, it helps to understand what music is made of. In this module every idea comes with an interactive scene: click, rotate, listen.',
+      lead: 'Before chords, scales and improvisation, it helps to understand what music is made of. Here you build the first three blocks of the path (Sound → Note → Interval basics) with interactive 3D scenes.',
+      trail: {
+        summary: 'Building blocks 01, 02 and the ruler of 03',
+        steps: {
+          som: { status: 'active', href: '#fisica', tag: 'here' },
+          nota: { status: 'active', href: '#notas', tag: 'here' },
+          intervalo: { status: 'active', href: '#tons', tag: 'base' },
+          escala: { status: 'upcoming', href: './modulo-2.html' },
+          acorde: { status: 'upcoming', href: './modulo-3.html' },
+          campo: { status: 'upcoming' },
+        },
+      },
       topics: [
         ['musica', 'What is music'],
         ['notas', 'What are musical notes'],

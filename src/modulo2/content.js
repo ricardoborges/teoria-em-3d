@@ -20,7 +20,18 @@ export default {
     hero: {
       kicker: 'Módulo 2',
       title: 'Aprendendo a <em>se localizar</em>',
-      lead: 'No Módulo 1 você conheceu as 12 notas. Agora é hora de ganhar um mapa: escalas, graus e nomes de intervalos são as coordenadas que permitem dizer “onde” uma nota está em relação às outras, em qualquer tom e em qualquer instrumento.',
+      lead: 'No Módulo 1 você conheceu o Som e as 12 Notas. Agora usamos os Intervalos para filtrar essas notas em Escalas — o mapa que prepara o terreno para montar Acordes a seguir.',
+      trail: {
+        summary: 'Usando o bloco 03 para construir o 04 (Escalas)',
+        steps: {
+          som: { status: 'done', href: './modulo-1.html#fisica', tag: '✓' },
+          nota: { status: 'done', href: './modulo-1.html#notas', tag: '✓' },
+          intervalo: { status: 'active', href: '#qualidades', tag: 'aqui' },
+          escala: { status: 'active', href: '#escalas', tag: 'aqui' },
+          acorde: { status: 'upcoming', href: './modulo-3.html' },
+          campo: { status: 'upcoming' },
+        },
+      },
       topics: [
         ['conceitos', 'Intervalo, enarmonia, altura e intensidade'],
         ['escalas', 'O que são escalas'],
@@ -274,7 +285,7 @@ export default {
     footer: {
       text: 'Roteiro de estudo baseado nos tópicos do Módulo 2 da apostila <em>Descomplicando a Música</em>. Textos, cenas e exercícios desta página são originais.',
       prev: '← Módulo 1 — Definições básicas',
-      next: 'Próximo: Módulo 3 — Iniciando no mundo dos acordes (em breve)',
+      next: 'Próximo: Módulo 3 — Iniciando no mundo dos acordes →',
       home: '← Todos os módulos',
     },
   },
@@ -295,7 +306,18 @@ export default {
     hero: {
       kicker: 'Module 2',
       title: 'Finding <em>your way around</em>',
-      lead: 'In Module 1 you met the 12 notes. Now you get a map: scales, scale degrees and interval names are the coordinates that tell you “where” a note sits relative to the others, in any key and on any instrument.',
+      lead: 'In Module 1 you met Sound and the 12 Notes. Now we use Intervals to filter those notes into Scales — the map that sets the stage for stacking Chords next.',
+      trail: {
+        summary: 'Using block 03 to build block 04 (Scales)',
+        steps: {
+          som: { status: 'done', href: './modulo-1.html#fisica', tag: '✓' },
+          nota: { status: 'done', href: './modulo-1.html#notas', tag: '✓' },
+          intervalo: { status: 'active', href: '#qualidades', tag: 'here' },
+          escala: { status: 'active', href: '#escalas', tag: 'here' },
+          acorde: { status: 'upcoming', href: './modulo-3.html' },
+          campo: { status: 'upcoming' },
+        },
+      },
       topics: [
         ['conceitos', 'Interval, enharmonics, pitch and loudness'],
         ['escalas', 'What scales are'],
@@ -549,7 +571,7 @@ export default {
     footer: {
       text: 'Study path based on the topics of Module 2 of the Brazilian course book <em>Descomplicando a Música</em>. Texts, scenes and exercises on this page are original.',
       prev: '← Module 1 — The basics',
-      next: 'Next: Module 3 — Into the world of chords (coming soon)',
+      next: 'Next: Module 3 — Into the world of chords →',
       home: '← All modules',
     },
   },

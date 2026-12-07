@@ -2,6 +2,7 @@ import '../styles.css';
 import { useDict, applyDom, bindLangSwitch, t } from './i18n.js';
 import { initQuiz } from '../modulo1/quiz.js';
 import { stopAllSound } from './audio.js';
+import { renderModuleTrail } from './trail.js';
 
 /**
  * Montagem padrão de uma página de módulo:
@@ -33,6 +34,11 @@ export function initPage({ content, loaders, stopButtons = [] }) {
   useDict(content);
   applyDom();
   bindLangSwitch();
+
+  const trail = t('hero.trail');
+  if (trail && typeof trail === 'object') {
+    renderModuleTrail(document.querySelector('.hero'), trail);
+  }
 
   const list = document.getElementById('topic-list');
   const topics = t('hero.topics');

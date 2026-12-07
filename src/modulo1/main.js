@@ -4,10 +4,12 @@ import { useDict, applyDom, bindLangSwitch, t } from '../lib/i18n.js';
 import { name, altName } from '../lib/notes.js';
 import { initQuiz } from './quiz.js';
 import { addStopButtons } from '../lib/page.js';
+import { renderModuleTrail } from '../lib/trail.js';
 
 useDict(content);
 applyDom();
 bindLangSwitch();
+renderModuleTrail(document.querySelector('.hero'), t('hero.trail'));
 
 // lista de tópicos do hero
 const list = document.getElementById('topic-list');
